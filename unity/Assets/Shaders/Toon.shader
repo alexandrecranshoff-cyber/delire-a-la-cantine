@@ -23,6 +23,11 @@ Shader "Cantine/Toon"
         _OutlineWidth ("Contour (m)", Float) = 0.012
         _OutlineColor ("Encre", Color) = (0.11, 0.11, 0.11, 1)
         _Fade ("Transparence (brouillard)", Range(0,1)) = 1
+        [Toggle(_WORLD_UV)] _WorldUV ("Texture plaquée dans le monde", Float) = 0
+        _WorldScale ("Échelle monde", Vector) = (1,1,1,0)
+        _WorldOffset ("Décalage monde", Vector) = (0,0,0,0)
+        [Toggle(_UNLIT)] _Unlit ("Sans lumière", Float) = 0
+        [Enum(Off,0,Front,1,Back,2)] _Cull ("Faces", Float) = 2
     }
 
     SubShader
@@ -36,7 +41,7 @@ Shader "Cantine/Toon"
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST; half4 _BaseColor; half4 _ShadeColor; half _ShadowStrength; half _Saturation;
             half4 _ClothColor; half _ClothAmount; half _ClothRef; half4 _Tint; half _TintAmount; half _Flash; half _Dim;
-            float _OutlineWidth; half4 _OutlineColor; half _Fade;
+            float _OutlineWidth; half4 _OutlineColor; half _Fade; float4 _WorldScale; float4 _WorldOffset; half _Cull;
         CBUFFER_END
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_ClothMask); SAMPLER(sampler_ClothMask);
@@ -56,12 +61,14 @@ Shader "Cantine/Toon"
         {
             Name "ForwardToon"
             Tags { "LightMode" = "UniversalForward" }
-            Cull Back
+            Cull [_Cull]
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma shader_feature_local _VERTEX_COLOR
-            #pragma shader_feature_local _CHARACTER
+            #pragma multi_compile_local _ _VERTEX_COLOR
+            #pragma multi_compile_local _ _CHARACTER
+            #pragma multi_compile_local _ _WORLD_UV
+            #pragma multi_compile_local _ _UNLIT
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
@@ -84,7 +91,16 @@ Shader "Cantine/Toon"
 
             half4 frag(V v) : SV_Target
             {
-                half3 col = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, v.uv).rgb * _BaseColor.rgb;
+                #if _WORLD_UV
+                    // Plaquage sur trois plans (comme uv1_triplanar de Godot) : carrelage et murs sans coutures.
+                    float3 wp = v.ws * _WorldScale.xyz + _WorldOffset.xyz;
+                    float3 bw = pow(abs(normalize(v.nws)), 4.0); bw /= (bw.x + bw.y + bw.z);
+                    half3 col = (SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, wp.zy).rgb * bw.x
+                               + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, wp.xz).rgb * bw.y
+                               + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, float2(wp.x, wp.y)).rgb * bw.z) * _BaseColor.rgb;
+                #else
+                    half3 col = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, v.uv).rgb * _BaseColor.rgb;
+                #endif
                 #if _VERTEX_COLOR
                     col *= v.col.rgb;
                 #endif
@@ -128,6 +144,9 @@ Shader "Cantine/Toon"
                         }
                     }
                 #endif
+                #if _UNLIT
+                    return half4(MixFog(col, v.fog), 1);
+                #endif
                 Light l = GetMainLight(TransformWorldToShadowCoord(v.ws));
                 half ndl = dot(normalize(v.nws), l.direction);
                 half lit = smoothstep(-0.04, 0.06, ndl);
@@ -167,9 +186,12 @@ Shader "Cantine/Toon"
                 float3 n = TransformObjectToWorldNormal(a.nrm);
                 // Largeur en mètres, un peu plus fine de près pour ne pas épaissir les visages.
                 float dist = length(GetCameraPositionWS() - ws);
-                float w = _OutlineWidth * clamp(dist / 12.0, 0.55, 1.6);
+                // En vue orthographique la distance ne dit rien : la largeur suit le zoom (réglée par le jeu).
+                float w = _OutlineWidth * (unity_OrthoParams.w > 0.5 ? 1.0 : clamp(dist / 12.0, 0.55, 1.6));
                 ws += n * w;
                 v.cs = TransformWorldToHClip(ws);
+                // Sans contour (décor dont l'encre est dans le maillage) : sommet rejeté hors de l'écran.
+                if (_OutlineWidth <= 0) v.cs = float4(0, 0, 0, -1);
                 v.fog = ComputeFogFactor(v.cs.z);
                 return v;
             }

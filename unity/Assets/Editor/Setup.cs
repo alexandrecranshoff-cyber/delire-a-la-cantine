@@ -67,7 +67,7 @@ public static class Setup
         GraphicsSettings.defaultRenderPipeline = pipe;
         for (int i = 0; i < QualitySettings.names.Length; i++) { QualitySettings.SetQualityLevel(i, false); QualitySettings.renderPipeline = pipe; QualitySettings.vSyncCount = 1; }
         // Les shaders du jeu doivent suivre dans les versions construites, même chargés par leur nom.
-        AlwaysInclude("Cantine/Toon", "Cantine/Overlay", "Cantine/Sprite");
+        AlwaysInclude("Cantine/Overlay", "Cantine/Text", "Cantine/Sprite", "Cantine/Backdrop", "Cantine/Fog");
         AssetDatabase.SaveAssets();
         Debug.Log("CANTINE réglages faits");
     }

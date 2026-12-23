@@ -81,7 +81,31 @@ MonoBehaviour:
       - rid: 1944575911911489584
       - rid: 1944575911911489585
     m_RuntimeSettings:
-      m_List: []
+      m_List:
+      - rid: 1944575911911489539
+      - rid: 1944575911911489540
+      - rid: 1944575911911489541
+      - rid: 1944575911911489542
+      - rid: 1944575911911489545
+      - rid: 1944575911911489548
+      - rid: 1944575911911489549
+      - rid: 1944575911911489551
+      - rid: 1944575911911489552
+      - rid: 1944575911911489554
+      - rid: 1944575911911489556
+      - rid: 1944575911911489557
+      - rid: 1944575911911489558
+      - rid: 1944575911911489560
+      - rid: 1944575911911489565
+      - rid: 1944575911911489567
+      - rid: 1944575911911489574
+      - rid: 1944575911911489575
+      - rid: 1944575911911489577
+      - rid: 1944575911911489580
+      - rid: 1944575911911489581
+      - rid: 1944575911911489582
+      - rid: 1944575911911489583
+      - rid: 1944575911911489585
   m_AssetVersion: 14
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -109,7 +133,9 @@ MonoBehaviour:
       type: {class: Shadow2DGeometrySettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_Version: 0
-        m_Generators: []
+        m_Generators:
+        - rid: 1944575916537806848
+        - rid: 1944575916537806849
         m_GeometryVersion: 0
     - rid: 1944575911911489540
       type: {class: URPLightFalloffSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
@@ -535,3 +561,9 @@ MonoBehaviour:
       data:
         m_Version: 1
         m_UseBicubicLightmapSampling: 0
+    - rid: 1944575916537806848
+      type: {class: LegacyShadowGeometryGenerator, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
+    - rid: 1944575916537806849
+      type: {class: SoftShadowGeometryGenerator, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 

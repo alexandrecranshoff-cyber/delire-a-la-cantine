@@ -72,4 +72,41 @@ public static class Capture
         }
         Debug.Log("CANTINE captures faites dans " + OutDir);
     }
+
+    /// Vue de la salle avec ses pions : -executeMethod Capture.Board (niveau 1, puis 2 et 3).
+    public static void Board()
+    {
+        Cantine.View.Stage.UseResources();
+        var data = Cantine.GameData.LoadDefault();
+        foreach (var n in new[] { 1, 2, 3 })
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+            Cantine.View.Stage.Light();
+            var level = Cantine.Level.LoadFile("niveaux/niveau_" + n + ".json");
+            var state = level.BuildState(data, new Cantine.DiceRoller(7), 2);
+            var root = new GameObject("Salle");
+            var board = root.AddComponent<Cantine.View.BoardView>();
+            board.Build(state.board, level);
+            var pawns = new GameObject("Pions").transform;
+            foreach (var u in state.units)
+                if (u.IsOnBoard) Cantine.View.PawnView.Create(pawns, u);
+            var center = new Vector3((state.board.width - 1) / 2f, 0, -(state.board.height - 1) / 2f);
+            var rig = Cantine.View.CameraRig.Create(center);
+            var cam = rig.cam;
+            rig.zoom = Mathf.Max(state.board.width, state.board.height) * 0.75f; rig.Apply();
+            Shot(cam, "salle_" + n + "_ensemble.png");
+            rig.zoom = 17f; rig.target = center + new Vector3(-4, 0, 6); rig.Apply();
+            Shot(cam, "salle_" + n + "_pres.png");
+            foreach (var a in new[] { 135f, 225f, 315f })
+            {
+                rig.angle = a; rig.zoom = Mathf.Max(state.board.width, state.board.height) * 0.75f; rig.target = center; rig.Apply();
+                board.FaceCamera(a);
+                Shot(cam, "salle_" + n + "_angle" + (int)a + ".png");
+            }
+            if (n != 1) continue;
+            rig.angle = 45; rig.tilt = 2.6f; rig.Apply(); board.FaceCamera(45);
+            Shot(cam, "salle_1_dessus.png");
+        }
+        Debug.Log("CANTINE salle capturée dans " + OutDir);
+    }
 }
