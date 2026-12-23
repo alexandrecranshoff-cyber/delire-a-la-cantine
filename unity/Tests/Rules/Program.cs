@@ -19,7 +19,8 @@ static class Program
         GameData.Reader = p => File.ReadAllText(Path.Combine(Root, "data", p), Encoding.UTF8);
         Console.OutputEncoding = Encoding.UTF8;
         if (args.Length > 0 && args[0] == "simuler") return Simulate.Run(args.Skip(1).ToArray());
-        return Witnesses(args.Length > 0 ? args[0] : null);
+        int r = Witnesses(args.Length > 0 ? args[0] : null);
+        return r | SaveRoundTrip();
     }
 
     static string FindRoot()
@@ -53,9 +54,23 @@ static class Program
         return bad == 0 ? 0 : 1;
     }
 
+    /// Une partie sauvegardée en JSON à mi-chemin puis rechargée doit finir exactement comme sans arrêt.
+    static int SaveRoundTrip()
+    {
+        int bad = 0;
+        foreach (var (niv, diff, seed, players) in new[] { ("1", "normal", 1007L, 2), ("2", "difficile", 1051L, 3), ("3", "facile", 1132L, 4) })
+        {
+            var full = Play(niv, diff, seed, players);
+            var cut = Play(niv, diff, seed, players, 40);
+            if (!full.SequenceEqual(cut)) { bad++; Console.WriteLine($"ÉCART sauvegarde niveau {niv} : la partie reprise diffère."); }
+        }
+        Console.WriteLine(bad == 0 ? "Sauvegardes : 3 parties reprises à l'identique." : $"Sauvegardes : {bad} écarts.");
+        return bad == 0 ? 0 : 1;
+    }
+
     static string Cut(string s) => s.Length > 900 ? s.Substring(0, 900) + "…" : s;
 
-    public static List<string> Play(string niveau, string diff, long seed, int players)
+    public static List<string> Play(string niveau, string diff, long seed, int players, int saveAt = -1)
     {
         var data = GameData.LoadDefault();
         var level = Level.LoadFile($"niveaux/niveau_{niveau}.json");
@@ -68,6 +83,14 @@ static class Program
         while (!state.GetOutcome().over && guard < 5000)
         {
             guard++;
+            if (guard == saveAt)
+            {
+                // Sauvegarde, puis reprise sur un état neuf : seul le JSON passe de l'un à l'autre.
+                var text = JsonWriter.Write(SaveGame.ToJson(state));
+                var fresh = GameSetup.NewGame(Level.LoadFile($"niveaux/niveau_{niveau}.json"), GameData.LoadDefault(), 1, players, ai, diff);
+                if (!SaveGame.Apply(fresh, Json.ParseObj(text))) throw new Exception("Sauvegarde illisible");
+                state = fresh;
+            }
             var ev = bots[state.currentTeam].PlayNext(state);
             bool ended = false;
             if (ev.Count == 0) { ev = TurnFlow.EndTeamTurn(state); ended = true; }

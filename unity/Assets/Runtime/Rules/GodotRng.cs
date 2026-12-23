@@ -49,7 +49,10 @@ namespace Cantine
             uint exp = Next();
             if (exp == 0) return 0;
             float mant = (float)(Next() | 0x80000001u);
-            return (double)(float)System.Math.ScaleB((double)mant, -32 - System.Numerics.BitOperations.LeadingZeroCount(exp));
+            int clz = 0;
+            while ((exp & 0x80000000u) == 0) { exp <<= 1; clz++; }
+            // Multiplication par une puissance de deux : exacte, comme ldexpf.
+            return (double)(float)((double)mant * System.Math.Pow(2.0, -32 - clz));
         }
     }
 }
