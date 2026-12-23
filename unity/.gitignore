@@ -14,3 +14,12 @@
 .vs/
 Tests/Rules/bin/
 Tests/Rules/obj/
+# Copies des assets et des données du dépôt (source : ../assets et ../data), refaites par Sync.Run
+/Assets/Art/
+/Assets/Art.meta
+/Assets/Resources/Data/
+/Assets/Resources/Data.meta
+/Assets/Generated/
+/Assets/Generated.meta
+/Assets/Resources/Characters/
+/Assets/Resources/Characters.meta
