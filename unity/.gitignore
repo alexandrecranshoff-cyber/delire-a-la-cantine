@@ -1,0 +1,16 @@
+# Unity : fichiers recréés à l'ouverture du projet
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Build/
+/Builds/
+/MemoryCaptures/
+*.csproj
+!/Tests/Rules/Rules.Tests.csproj
+*.sln
+*.slnx
+.vs/
+Tests/Rules/bin/
+Tests/Rules/obj/

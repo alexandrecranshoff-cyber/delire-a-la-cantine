@@ -1,0 +1,458 @@
+partie niveau=3 difficulte=facile graine=1021 bandes=2
+etat tour=1 bande=0 faits=0 profs=0 cuisinier=false chahut=0,0 | 1:0:0:5,5:0:38/38:12:0010:0:-1:[] 2:0:0:6,5:0:113/113:12:0010:0:-1:[] 3:0:0:12,5:0:63/63:12:0010:0:-1:[] 4:0:0:26,9:0:63/63:12:0010:0:-1:[] 5:0:0:25,9:0:125/125:12:0010:0:-1:[] 6:0:0:19,9:0:44/44:12:0010:0:-1:[] 7:0:1:5,9:0:30/30:0:0010:0:-1:[] 8:0:1:6,9:0:90/90:0:0010:0:-1:[] 9:0:1:12,9:0:50/50:0:0010:0:-1:[] 10:0:1:26,5:0:50/50:0:0010:0:-1:[] 11:0:1:25,5:0:100/100:0:0010:0:-1:[] 12:0:1:19,5:0:35/35:0:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:0:10/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[]
+{from:[5,5],id:1,path:[[4,6],[3,7],[2,8],[3,9],[4,10]],type:"move"}
+{from:[4,10],id:1,path:[[4,9]],type:"move"}
+{from:[4,9],id:1,path:[[4,10]],type:"move"}
+{from:[4,10],id:1,path:[[4,9]],type:"move"}
+{from:[4,9],id:1,report:{cx:1,damage:4,damage_roll:{bonus:0,faces:[2,2],label:"degats",total:4},dex_roll:{bonus:1,faces:[1],label:"dexterite",total:2},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[2,5],label:"projectile",total:7},saturated:false,shooter_id:1,target_id:7,threshold:2,trajectory:[[5,9]],victim_id:7,watering:false},target_cell:[5,9],type:"shot",victim_cell:[5,9]}
+{from:[6,5],id:2,path:[[5,5],[4,6],[3,7],[2,8],[3,9],[4,10]],type:"move"}
+{from:[4,10],id:2,path:[[4,11]],type:"move"}
+{from:[4,11],id:2,report:{cx:3,damage:13,damage_roll:{bonus:0,faces:[2,4,1,6],label:"degats",total:13},dex_roll:{bonus:0,faces:[2,2,6],label:"dexterite",total:10},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"8",projectile_name:"tripes à la mode de Caen",projectile_roll:{bonus:0,faces:[5,3],label:"projectile",total:8},saturated:false,shooter_id:2,target_id:7,threshold:5,trajectory:[[5,10],[5,9]],victim_id:7,watering:false},target_cell:[5,9],type:"shot",victim_cell:[5,9]}
+{from:[12,5],id:3,path:[[13,5],[14,5],[15,6],[16,6],[17,5]],type:"move"}
+{from:[17,5],id:3,path:[[18,5]],type:"move"}
+{from:[18,5],id:3,path:[[19,4],[20,3],[21,2],[22,1]],type:"move"}
+{from:[26,9],id:4,path:[[27,8],[27,7]],type:"move"}
+{from:[27,7],id:4,path:[[27,6]],type:"move"}
+{from:[27,6],id:4,path:[[27,5]],type:"move"}
+{from:[27,5],id:4,path:[[27,6]],type:"move"}
+{from:[27,6],id:4,report:{cx:0,damage:3,damage_roll:{bonus:0,faces:[3],label:"degats",total:3},dex_roll:{bonus:0,faces:[2,3],label:"dexterite",total:5},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"9",projectile_name:"camembert gluant",projectile_roll:{bonus:0,faces:[6,3],label:"projectile",total:9},saturated:false,shooter_id:4,target_id:10,threshold:1,trajectory:[[26,5]],victim_id:10,watering:false},target_cell:[26,5],type:"shot",victim_cell:[26,5]}
+{from:[25,9],id:5,path:[[26,9]],type:"move"}
+{from:[26,9],id:5,path:[[27,8],[27,7]],type:"move"}
+{from:[27,7],id:5,path:[[27,8],[26,9]],type:"move"}
+{from:[26,9],id:5,report:{cx:1,damage:8,damage_roll:{bonus:0,faces:[6,2],label:"degats",total:8},dex_roll:{bonus:0,faces:[6,2,5,5],label:"dexterite",total:18},distance:4,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[3,4],label:"projectile",total:7},saturated:false,shooter_id:5,target_id:11,threshold:5,trajectory:[[25,8],[25,7],[25,6],[25,5]],victim_id:11,watering:false},target_cell:[25,5],type:"shot",victim_cell:[25,5]}
+{from:[19,9],id:6,path:[[18,9],[17,9],[16,8],[16,7],[16,6],[17,5]],type:"move"}
+{from:[17,5],id:6,path:[[17,4],[18,3]],type:"move"}
+{from:[18,3],id:6,report:{cx:0,damage:2,damage_roll:{bonus:0,faces:[2],label:"degats",total:2},dex_roll:{bonus:3,faces:[6],label:"dexterite",total:9},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"4",projectile_name:"macédoine de légumes",projectile_roll:{bonus:0,faces:[1,3],label:"projectile",total:4},saturated:false,shooter_id:6,target_id:12,threshold:2,trajectory:[[19,4],[19,5]],victim_id:12,watering:false},target_cell:[19,5],type:"shot",victim_cell:[19,5]}
+{from:[27,6],id:4,path:[[27,7],[27,8],[27,9]],type:"move"}
+{from:[26,9],id:5,path:[[27,10],[27,11]],type:"move"}
+{team:1,turn:1,type:"turn"}
+etat tour=1 bande=1 faits=1 profs=0 cuisinier=false chahut=30,0 | 1:0:0:4,9:0:38/38:0:1010:0:-1:[] 2:0:0:4,11:0:113/113:0:1010:0:-1:[] 3:0:0:22,1:0:63/63:2:0010:0:-1:[] 4:0:0:27,9:0:63/63:0:1010:0:-1:[] 5:0:0:27,11:0:125/125:1:1010:0:-1:[] 6:0:0:18,3:0:44/44:0:1000:0:-1:[] 7:0:1:5,9:0:13/30:12:0010:0:-1:[] 8:0:1:6,9:0:90/90:12:0010:0:-1:[] 9:0:1:12,9:0:50/50:12:0010:0:-1:[] 10:0:1:26,5:0:47/50:12:0010:0:-1:[] 11:0:1:25,5:0:92/100:12:0010:0:-1:[] 12:0:1:19,5:0:33/35:12:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:0:10/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[]
+{from:[5,9],id:7,path:[[4,10],[3,11]],type:"move"}
+{from:[3,11],id:7,path:[[3,12]],type:"move"}
+{from:[3,12],id:7,path:[[2,13],[1,14],[1,15],[1,16]],type:"move"}
+{from:[6,9],id:8,path:[[5,9],[4,8]],type:"move"}
+{from:[4,8],id:8,path:[[3,9],[2,10]],type:"move"}
+{from:[2,10],id:8,path:[[3,11],[4,12]],type:"move"}
+{from:[4,12],id:8,report:{cx:1,damage:3,damage_roll:{bonus:0,faces:[5],label:"degats",total:3},dex_roll:{bonus:0,faces:[2,1,1],label:"dexterite",total:4},distance:5,hit:false,landing_cell:[6,16],neutral_reaction:2,ok:true,projectile:"5",projectile_name:"crème caramel",projectile_roll:{bonus:0,faces:[3,2],label:"projectile",total:5},saturated:false,shooter_id:8,target_id:20,threshold:6,trajectory:[[5,13],[6,14],[6,15],[6,16],[6,17]],victim_id:37,watering:false},target_cell:[6,17],type:"shot",victim_cell:[7,17]}
+{from:[12,9],id:9,path:[[13,9],[14,9],[15,8],[15,7],[16,6],[17,5],[18,4]],type:"move"}
+{from:[18,4],id:9,path:[[17,3],[16,3],[15,3],[14,4]],type:"move"}
+{from:[26,5],id:10,path:[[27,6],[28,6]],type:"move"}
+{from:[25,5],id:11,path:[[26,5],[27,6],[27,7],[27,8],[28,9],[28,10]],type:"move"}
+{from:[28,10],id:11,path:[[28,9],[28,8],[29,7],[30,6]],type:"move"}
+{from:[19,5],id:12,path:[[19,4],[19,3],[20,2],[21,1]],type:"move"}
+{from:[21,1],id:12,path:[[20,1],[19,1],[18,1],[17,2]],type:"move"}
+{from:[17,2],id:12,path:[[16,3],[15,4],[15,5],[16,6]],type:"move"}
+{team:0,turn:2,type:"turn"}
+etat tour=2 bande=0 faits=2 profs=0 cuisinier=false chahut=30,0 | 1:0:0:4,9:0:38/38:12:0010:0:-1:[] 2:0:0:4,11:0:113/113:12:0010:0:-1:[] 3:0:0:22,1:0:63/63:12:0010:0:-1:[] 4:0:0:27,9:0:63/63:12:0010:0:-1:[] 5:0:0:27,11:0:125/125:12:0010:0:-1:[] 6:0:0:18,3:0:44/44:12:0000:0:-1:[] 7:0:1:1,16:0:13/30:3:0010:0:-1:[] 8:0:1:4,12:0:90/90:0:1010:0:-1:[] 9:0:1:14,4:0:50/50:1:0010:0:-1:[] 10:0:1:28,6:0:47/50:10:0010:0:-1:[] 11:0:1:30,6:0:92/100:2:0010:0:-1:[] 12:0:1:16,6:0:33/35:0:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[]
+{from:[4,9],id:1,path:[[4,10],[3,11],[2,12],[1,13],[1,14],[1,15],[2,16]],type:"move"}
+{from:[2,16],id:1,report:{cx:0,damage:1,damage_roll:{bonus:0,faces:[1],label:"degats",total:1},dex_roll:{bonus:1,faces:[4],label:"dexterite",total:5},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"11",projectile_name:"yaourt",projectile_roll:{bonus:0,faces:[5,6],label:"projectile",total:11},saturated:false,shooter_id:1,target_id:7,threshold:1,trajectory:[[1,16]],victim_id:7,watering:false},target_cell:[1,16],type:"shot",victim_cell:[1,16]}
+{from:[4,11],id:2,path:[[3,12],[2,13],[1,14]],type:"move"}
+{from:[1,14],id:2,path:[[2,15],[3,14],[4,13]],type:"move"}
+{from:[4,13],id:2,path:[[3,13]],type:"move"}
+{from:[3,13],id:2,report:{cx:1,damage:5,damage_roll:{bonus:0,faces:[1,4],label:"degats",total:5},dex_roll:{bonus:0,faces:[3,1,4],label:"dexterite",total:8},distance:3,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[1,6],label:"projectile",total:7},saturated:false,shooter_id:2,target_id:7,threshold:4,trajectory:[[2,14],[1,15],[1,16]],victim_id:7,watering:false},target_cell:[1,16],type:"shot",victim_cell:[1,16]}
+{from:[22,1],id:3,path:[[23,2],[24,3],[25,4],[26,5],[27,6],[27,7]],type:"move"}
+{from:[27,7],id:3,path:[[27,6],[26,5]],type:"move"}
+{from:[26,5],id:3,path:[[27,4],[28,3]],type:"move"}
+{from:[27,9],id:4,path:[[27,8],[27,7]],type:"move"}
+{from:[27,7],id:4,path:[[27,6],[27,5]],type:"move"}
+{from:[27,5],id:4,path:[[27,6],[27,7]],type:"move"}
+{from:[27,7],id:4,path:[[27,6],[27,5]],type:"move"}
+{from:[27,5],id:4,report:{cx:2,damage:2,damage_roll:{bonus:0,faces:[4],label:"degats",total:2},dex_roll:{bonus:0,faces:[3,3],label:"dexterite",total:6},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"6",projectile_name:"fromage blanc",projectile_roll:{bonus:0,faces:[3,3],label:"projectile",total:6},saturated:false,shooter_id:4,target_id:10,threshold:3,trajectory:[[28,6]],victim_id:10,watering:false},target_cell:[28,6],type:"shot",victim_cell:[28,6]}
+{from:[27,11],id:5,path:[[27,10]],type:"move"}
+{from:[27,10],id:5,path:[[26,9]],type:"move"}
+{from:[26,9],id:5,report:{cx:0,damage:6,damage_roll:{bonus:0,faces:[6],label:"degats",total:6},dex_roll:{bonus:0,faces:[4,2,6,3],label:"dexterite",total:15},distance:4,hit:true,neutral_reaction:0,ok:true,projectile:"9",projectile_name:"camembert gluant",projectile_roll:{bonus:0,faces:[5,4],label:"projectile",total:9},saturated:false,shooter_id:5,target_id:11,threshold:4,trajectory:[[27,8],[28,7],[29,6],[30,6]],victim_id:11,watering:false},target_cell:[30,6],type:"shot",victim_cell:[30,6]}
+{from:[18,3],id:6,path:[[17,2],[16,3],[15,4],[14,5]],type:"move"}
+{from:[14,5],id:6,report:{cx:1,damage:2,damage_roll:{bonus:0,faces:[3],label:"degats",total:2},dex_roll:{bonus:3,faces:[4],label:"dexterite",total:7},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"5",projectile_name:"crème caramel",projectile_roll:{bonus:0,faces:[4,1],label:"projectile",total:5},saturated:false,shooter_id:6,target_id:9,threshold:2,trajectory:[[14,4]],victim_id:9,watering:false},target_cell:[14,4],type:"shot",victim_cell:[14,4]}
+{from:[26,9],id:5,path:[[27,10],[27,11],[27,12]],type:"move"}
+{from:[14,5],id:6,path:[[15,6],[15,7],[15,8],[14,9]],type:"move"}
+{cell:[31,25],door:"5",id:52,roll:{bonus:0,faces:[5],label:"porte_prof",total:5},type:"spawn"}
+{team:1,turn:2,type:"turn"}
+etat tour=2 bande=1 faits=3 profs=1 cuisinier=false chahut=46,0 | 1:0:0:2,16:0:38/38:0:1000:0:-1:[] 2:0:0:3,13:0:113/113:0:1000:0:-1:[] 3:0:0:28,3:0:63/63:2:0010:0:-1:[] 4:0:0:27,5:0:63/63:0:1010:0:-1:[] 5:0:0:27,12:0:125/125:3:1010:0:-1:[] 6:0:0:14,9:0:44/44:0:1010:0:-1:[] 7:0:1:1,16:0:7/30:12:0010:0:-1:[] 8:0:1:4,12:0:90/90:12:0010:0:-1:[] 9:0:1:14,4:0:48/50:12:0010:0:-1:[] 10:0:1:28,6:0:45/50:12:0010:0:-1:[] 11:0:1:30,6:0:86/100:12:0010:0:-1:[] 12:0:1:16,6:0:33/35:12:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:31,25:0:30/30:0:0000:0:-1:[]
+{from:[1,16],id:7,path:[[1,17],[1,18],[1,19],[1,20]],type:"move"}
+{from:[4,12],id:8,path:[[3,12],[2,13],[1,14]],type:"move"}
+{from:[1,14],id:8,path:[[2,13],[3,12]],type:"move"}
+{from:[3,12],id:8,report:{cx:0,damage:5,damage_roll:{bonus:0,faces:[5],label:"degats",total:5},dex_roll:{bonus:0,faces:[3,2,2],label:"dexterite",total:7},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"9",projectile_name:"camembert gluant",projectile_roll:{bonus:0,faces:[4,5],label:"projectile",total:9},saturated:false,shooter_id:8,target_id:2,threshold:1,trajectory:[[3,13]],victim_id:2,watering:false},target_cell:[3,13],type:"shot",victim_cell:[3,13]}
+{from:[14,4],id:9,path:[[14,5],[15,6],[16,7]],type:"move"}
+{from:[16,7],id:9,path:[[15,8],[15,9]],type:"move"}
+{from:[15,9],id:9,path:[[15,8],[15,7],[15,6]],type:"move"}
+{from:[28,6],id:10,path:[[27,6],[26,5]],type:"move"}
+{from:[26,5],id:10,path:[[27,6],[28,6],[29,5]],type:"move"}
+{from:[29,5],id:10,path:[[28,4]],type:"move"}
+{from:[28,4],id:10,path:[[27,4],[26,5]],type:"move"}
+{from:[26,5],id:10,report:{cx:1,damage:1,damage_roll:{bonus:0,faces:[1],label:"degats",total:1},dex_roll:{bonus:0,faces:[1,2],label:"dexterite",total:3},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"5",projectile_name:"crème caramel",projectile_roll:{bonus:0,faces:[1,4],label:"projectile",total:5},saturated:false,shooter_id:10,target_id:3,threshold:3,trajectory:[[27,4],[28,3]],victim_id:3,watering:false},target_cell:[28,3],type:"shot",victim_cell:[28,3]}
+{from:[30,6],id:11,path:[[29,7],[30,8]],type:"move"}
+{from:[16,6],id:12,path:[[15,7],[15,8],[15,9],[15,10]],type:"move"}
+{from:[15,10],id:12,path:[[15,9]],type:"move"}
+{from:[15,9],id:12,path:[[15,8]],type:"move"}
+{from:[15,8],id:12,report:{cx:2,damage:10,damage_roll:{bonus:0,faces:[5,5],label:"degats",total:10},dex_roll:{bonus:3,faces:[6],label:"dexterite",total:9},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"3",projectile_name:"hareng à l'huile",projectile_roll:{bonus:0,faces:[2,1],label:"projectile",total:3},saturated:false,shooter_id:12,target_id:6,threshold:3,trajectory:[[14,9]],victim_id:6,watering:false},target_cell:[14,9],type:"shot",victim_cell:[14,9]}
+{from:[3,12],id:8,path:[[4,13]],type:"move"}
+{from:[31,25],id:52,path:[[30,24],[30,23],[30,22],[30,21]],type:"move"}
+{team:0,turn:3,type:"turn"}
+etat tour=3 bande=0 faits=4 profs=1 cuisinier=false chahut=46,16 | 1:0:0:2,16:0:38/38:12:0000:0:-1:[] 2:0:0:3,13:0:108/113:12:0000:0:-1:[] 3:0:0:28,3:0:62/63:12:0010:0:-1:[] 4:0:0:27,5:0:63/63:12:0010:0:-1:[] 5:0:0:27,12:0:125/125:12:0010:0:-1:[] 6:0:0:14,9:0:34/44:12:0010:0:-1:[] 7:0:1:1,20:0:7/30:8:0010:0:-1:[] 8:0:1:4,13:0:90/90:0:1010:0:-1:[] 9:0:1:15,6:0:48/50:3:0010:0:-1:[] 10:0:1:26,5:0:45/50:0:1010:0:-1:[] 11:0:1:30,8:0:86/100:10:0010:0:-1:[] 12:0:1:15,8:0:33/35:0:1010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:30,21:0:30/30:0:0000:0:-1:[]
+{from:[2,16],id:1,path:[[2,15],[2,14],[2,13]],type:"move"}
+{from:[3,13],id:2,path:[[2,14],[1,15],[1,16],[2,17],[3,18],[4,19]],type:"move"}
+{from:[4,19],id:2,path:[[4,18]],type:"move"}
+{from:[4,18],id:2,report:{cx:2,damage:7,damage_roll:{bonus:0,faces:[1,6],label:"degats",total:7},dex_roll:{bonus:0,faces:[2,4,5],label:"dexterite",total:11},distance:3,hit:true,neutral_reaction:0,ok:true,projectile:"3",projectile_name:"hareng à l'huile",projectile_roll:{bonus:0,faces:[1,2],label:"projectile",total:3},saturated:true,shooter_id:2,target_id:7,threshold:5,trajectory:[[3,19],[2,20],[1,20]],victim_id:7,watering:false},target_cell:[1,20],type:"shot",victim_cell:[1,20]}
+{from:[28,3],id:3,path:[[27,2],[26,2],[25,3],[24,4],[23,5]],type:"move"}
+{from:[23,5],id:3,path:[[24,4],[25,4],[26,3]],type:"move"}
+{from:[26,3],id:3,report:{cx:3,damage:16,damage_roll:{bonus:0,faces:[5,3,5,3],label:"degats",total:16},dex_roll:{bonus:0,faces:[5,2],label:"dexterite",total:7},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"8",projectile_name:"tripes à la mode de Caen",projectile_roll:{bonus:0,faces:[4,4],label:"projectile",total:8},saturated:false,shooter_id:3,target_id:10,threshold:5,trajectory:[[26,4],[26,5]],victim_id:10,watering:false},target_cell:[26,5],type:"shot",victim_cell:[26,5]}
+{from:[27,5],id:4,path:[[28,6],[29,7],[30,7]],type:"move"}
+{from:[27,12],id:5,path:[[27,11],[27,10],[27,9],[27,8],[27,7],[27,6]],type:"move"}
+{from:[27,6],id:5,path:[[27,7]],type:"move"}
+{from:[27,7],id:5,report:{cx:1,damage:8,damage_roll:{bonus:0,faces:[4,4],label:"degats",total:8},dex_roll:{bonus:0,faces:[4,5,4,3],label:"dexterite",total:16},distance:3,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[5,2],label:"projectile",total:7},saturated:false,shooter_id:5,target_id:11,threshold:4,trajectory:[[28,8],[29,8],[30,8]],victim_id:11,watering:false},target_cell:[30,8],type:"shot",victim_cell:[30,8]}
+{from:[14,9],id:6,report:{cx:1,damage:1,damage_roll:{bonus:1,faces:[],label:"degats",total:1},dex_roll:{bonus:3,faces:[3],label:"dexterite",total:6},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"2",projectile_name:"verre d'eau",projectile_roll:{bonus:0,faces:[1,1],label:"projectile",total:2},saturated:false,shooter_id:6,target_id:12,threshold:2,trajectory:[[15,8]],victim_id:12,watering:false},target_cell:[15,8],type:"shot",victim_cell:[15,8]}
+{from:[4,18],id:2,path:[[4,17]],type:"move"}
+{from:[27,7],id:5,path:[[27,8]],type:"move"}
+{from:[14,9],id:6,path:[[15,10],[15,11],[16,12],[17,13],[16,14]],type:"move"}
+{from:[1,20],id:7,parallel:true,path:[[1,21],[1,22],[1,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:7,reason:"fuite",type:"exit"}
+{team:1,turn:3,type:"turn"}
+etat tour=3 bande=1 faits=5 profs=1 cuisinier=false chahut=78,16 | 1:0:0:2,13:0:38/38:9:0000:0:-1:[] 2:0:0:4,17:0:108/113:0:1010:0:-1:[] 3:0:0:26,3:0:62/63:0:1000:0:-1:[] 4:0:0:30,7:0:63/63:9:0010:0:-1:[] 5:0:0:27,8:0:125/125:0:1010:0:-1:[] 6:0:0:16,14:0:34/44:2:1010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:4,13:0:90/90:12:0010:0:-1:[] 9:0:1:15,6:0:48/50:12:0010:0:-1:[] 10:0:1:26,5:0:29/50:12:0010:0:-1:[] 11:0:1:30,8:0:78/100:12:0010:0:-1:[] 12:0:1:15,8:0:32/35:12:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:30,21:0:30/30:0:0000:0:-1:[]
+{from:[4,13],id:8,path:[[4,12],[4,11],[4,10],[5,9],[6,9]],type:"move"}
+{from:[6,9],id:8,path:[[5,9],[4,8],[3,7],[2,8]],type:"move"}
+{from:[15,6],id:9,path:[[15,7],[16,8],[17,9],[16,10],[15,11],[16,12]],type:"move"}
+{from:[16,12],id:9,path:[[15,13]],type:"move"}
+{from:[15,13],id:9,report:{cx:2,damage:4,damage_roll:{bonus:0,faces:[1,3],label:"degats",total:4},dex_roll:{bonus:0,faces:[5,5],label:"dexterite",total:10},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"3",projectile_name:"hareng à l'huile",projectile_roll:{bonus:0,faces:[1,2],label:"projectile",total:3},saturated:false,shooter_id:9,target_id:6,threshold:3,trajectory:[[16,14]],victim_id:6,watering:false},target_cell:[16,14],type:"shot",victim_cell:[16,14]}
+{from:[26,5],id:10,path:[[26,4]],type:"move"}
+{from:[26,4],id:10,path:[[26,5],[27,6],[28,7]],type:"move"}
+{from:[28,7],id:10,path:[[28,8],[27,9],[26,9]],type:"move"}
+{from:[30,8],id:11,path:[[29,9],[28,10],[27,11],[27,12]],type:"move"}
+{from:[15,8],id:12,path:[[14,9],[15,10],[15,11],[15,12],[14,13],[15,14],[15,15],[15,16]],type:"move"}
+{from:[15,16],id:12,path:[[15,15],[15,14],[14,13],[13,13]],type:"move"}
+{from:[30,21],id:52,path:[[30,20],[30,19],[30,18],[30,17]],type:"move"}
+{cell:[28,0],door:"4",id:53,roll:{bonus:0,faces:[4],label:"porte_prof",total:4},type:"spawn"}
+{team:0,turn:4,type:"turn"}
+etat tour=4 bande=0 faits=6 profs=2 cuisinier=false chahut=78,20 | 1:0:0:2,13:0:38/38:12:0000:0:-1:[] 2:0:0:4,17:0:108/113:12:0010:0:-1:[] 3:0:0:26,3:0:62/63:12:0000:0:-1:[] 4:0:0:30,7:0:63/63:12:0010:0:-1:[] 5:0:0:27,8:0:125/125:12:0010:0:-1:[] 6:0:0:16,14:0:30/44:12:0010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:2,8:0:90/90:2:0010:0:-1:[] 9:0:1:15,13:0:48/50:0:1010:0:-1:[] 10:0:1:26,9:0:29/50:5:0010:0:-1:[] 11:0:1:27,12:0:78/100:8:0010:0:-1:[] 12:0:1:13,13:0:32/35:0:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:30,17:0:30/30:0:0000:0:-1:[] 53:1:-1:28,0:0:30/30:0:0000:0:-1:[]
+{from:[2,13],id:1,path:[[1,14],[1,15],[1,16],[1,17],[1,18],[1,19],[1,20],[1,21],[2,22],[3,23],[4,24]],type:"move"}
+{from:[4,17],id:2,path:[[4,16],[4,15],[4,14],[3,13],[2,12],[1,11],[2,10]],type:"move"}
+{from:[2,10],id:2,report:{cx:2,damage:10,damage_roll:{bonus:0,faces:[6,4],label:"degats",total:10},dex_roll:{bonus:0,faces:[1,6,3],label:"dexterite",total:10},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"3",projectile_name:"hareng à l'huile",projectile_roll:{bonus:0,faces:[2,1],label:"projectile",total:3},saturated:false,shooter_id:2,target_id:8,threshold:4,trajectory:[[2,9],[2,8]],victim_id:8,watering:false},target_cell:[2,8],type:"shot",victim_cell:[2,8]}
+{from:[26,3],id:3,path:[[25,4],[26,5],[27,6],[27,7],[28,8],[29,9]],type:"move"}
+{from:[30,7],id:4,path:[[29,8],[28,9],[27,10]],type:"move"}
+{from:[27,10],id:4,report:{cx:3,damage:10,damage_roll:{bonus:0,faces:[6,4],label:"degats",total:10},dex_roll:{bonus:0,faces:[2,3],label:"dexterite",total:5},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"10",projectile_name:"spaghetti sauce tomate",projectile_roll:{bonus:0,faces:[4,6],label:"projectile",total:10},saturated:false,shooter_id:4,target_id:10,threshold:4,trajectory:[[26,9]],victim_id:10,watering:false},target_cell:[26,9],type:"shot",victim_cell:[26,9]}
+{from:[27,8],id:5,report:{cx:1,damage:6,damage_roll:{bonus:0,faces:[2,4],label:"degats",total:6},dex_roll:{bonus:0,faces:[5,3,2,6],label:"dexterite",total:16},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[6,1],label:"projectile",total:7},saturated:false,shooter_id:5,target_id:10,threshold:2,trajectory:[[26,9]],victim_id:10,watering:false},target_cell:[26,9],type:"shot",victim_cell:[26,9]}
+{from:[16,14],id:6,path:[[15,14],[14,13]],type:"move"}
+{from:[14,13],id:6,path:[[15,12],[16,11]],type:"move"}
+{from:[16,11],id:6,path:[[16,12]],type:"move"}
+{from:[16,12],id:6,path:[[16,13],[15,14]],type:"move"}
+{from:[15,14],id:6,report:{cx:1,damage:10,damage_roll:{bonus:0,faces:[5,5],label:"degats",total:10},dex_roll:{bonus:3,faces:[2],label:"dexterite",total:5},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[2,5],label:"projectile",total:7},saturated:false,shooter_id:6,target_id:9,threshold:2,trajectory:[[15,13]],victim_id:9,watering:false},target_cell:[15,13],type:"shot",victim_cell:[15,13]}
+{from:[27,10],id:4,path:[[28,11],[29,10]],type:"move"}
+{from:[27,8],id:5,path:[[27,9],[28,10]],type:"move"}
+{team:1,turn:4,type:"turn"}
+etat tour=4 bande=1 faits=7 profs=2 cuisinier=false chahut=114,20 | 1:0:0:4,24:0:38/38:1:0000:0:-1:[] 2:0:0:2,10:0:108/113:0:1000:0:-1:[] 3:0:0:29,9:0:62/63:6:0000:0:-1:[] 4:0:0:29,10:0:63/63:3:1010:0:-1:[] 5:0:0:28,10:0:125/125:6:1010:0:-1:[] 6:0:0:15,14:0:30/44:0:1010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:2,8:0:80/90:12:0010:0:-1:[] 9:0:1:15,13:0:38/50:12:0010:0:-1:[] 10:0:1:26,9:0:13/50:12:0010:0:-1:[] 11:0:1:27,12:0:78/100:12:0010:0:-1:[] 12:0:1:13,13:0:32/35:12:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:30,17:0:30/30:0:0000:0:-1:[] 53:1:-1:28,0:0:30/30:0:0000:0:-1:[]
+{from:[2,8],id:8,path:[[1,9],[1,10]],type:"move"}
+{from:[15,13],id:9,report:{cx:0,damage:3,damage_roll:{bonus:0,faces:[3],label:"degats",total:3},dex_roll:{bonus:0,faces:[5,3],label:"dexterite",total:8},distance:1,hit:true,neutral_reaction:0,ok:true,projectile:"11",projectile_name:"yaourt",projectile_roll:{bonus:0,faces:[5,6],label:"projectile",total:11},saturated:false,shooter_id:9,target_id:6,threshold:1,trajectory:[[15,14]],victim_id:6,watering:false},target_cell:[15,14],type:"shot",victim_cell:[15,14]}
+{from:[26,9],id:10,path:[[27,9],[28,8]],type:"move"}
+{from:[28,8],id:10,path:[[27,8],[26,9]],type:"move"}
+{from:[27,12],id:11,path:[[27,11],[27,10],[28,9]],type:"move"}
+{from:[28,9],id:11,path:[[27,9]],type:"move"}
+{from:[27,9],id:11,report:{cx:0,damage:4,damage_roll:{bonus:0,faces:[4],label:"degats",total:4},dex_roll:{bonus:0,faces:[5,4,4,6],label:"dexterite",total:19},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"4",projectile_name:"macédoine de légumes",projectile_roll:{bonus:0,faces:[1,3],label:"projectile",total:4},saturated:false,shooter_id:11,target_id:4,threshold:2,trajectory:[[28,10],[29,10]],victim_id:4,watering:false},target_cell:[29,10],type:"shot",victim_cell:[29,10]}
+{from:[13,13],id:12,path:[[14,13],[15,12],[15,11]],type:"move"}
+{from:[15,13],id:9,path:[[15,12],[16,11],[15,10],[14,9],[15,8]],type:"move"}
+{from:[27,9],id:11,path:[[27,8],[27,7],[27,6]],type:"move"}
+{from:[30,17],id:52,path:[[30,16],[30,15],[30,14],[30,13]],type:"move"}
+{from:[28,0],id:53,path:[[27,1],[26,2],[25,3],[25,4]],type:"move"}
+{team:0,turn:5,type:"turn"}
+etat tour=5 bande=0 faits=8 profs=2 cuisinier=false chahut=114,27 | 1:0:0:4,24:0:38/38:12:0000:0:-1:[] 2:0:0:2,10:0:108/113:12:0000:0:-1:[] 3:0:0:29,9:0:62/63:12:0000:0:-1:[] 4:0:0:29,10:0:59/63:12:0010:0:-1:[] 5:0:0:28,10:0:125/125:12:0010:0:-1:[] 6:0:0:15,14:0:27/44:12:0010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:1,10:0:80/90:10:0010:0:-1:[] 9:0:1:15,8:0:38/50:3:1010:0:-1:[] 10:0:1:26,9:0:13/50:8:0010:0:-1:[] 11:0:1:27,6:0:78/100:1:1010:0:-1:[] 12:0:1:15,11:0:32/35:9:0010:0:-1:[] 13:3:-1:5,13:0:10/10:0:0000:0:-1:[] 14:3:-1:6,13:0:10/10:0:0000:0:-1:[] 15:3:-1:12,13:0:10/10:0:0000:0:-1:[] 16:3:-1:26,13:0:10/10:0:0000:0:-1:[] 17:3:-1:25,13:0:10/10:0:0000:0:-1:[] 18:3:-1:19,13:0:10/10:0:0000:0:-1:[] 19:3:-1:5,17:0:10/10:0:0000:0:-1:[] 20:3:-1:6,17:0:10/10:0:0000:0:-1:[] 21:3:-1:12,17:0:10/10:0:0000:0:-1:[] 22:3:-1:26,17:0:10/10:0:0000:0:-1:[] 23:3:-1:25,17:0:10/10:0:0000:0:-1:[] 24:3:-1:19,17:0:10/10:0:0000:0:-1:[] 25:3:-1:7,5:0:10/10:0:0000:0:-1:[] 26:3:-1:11,5:0:10/10:0:0000:0:-1:[] 27:3:-1:24,5:0:10/10:0:0000:0:-1:[] 28:3:-1:20,5:0:10/10:0:0000:0:-1:[] 29:3:-1:7,9:0:10/10:0:0000:0:-1:[] 30:3:-1:11,9:0:10/10:0:0000:0:-1:[] 31:3:-1:24,9:0:10/10:0:0000:0:-1:[] 32:3:-1:20,9:0:10/10:0:0000:0:-1:[] 33:3:-1:7,13:0:10/10:0:0000:0:-1:[] 34:3:-1:11,13:0:10/10:0:0000:0:-1:[] 35:3:-1:24,13:0:10/10:0:0000:0:-1:[] 36:3:-1:20,13:0:10/10:0:0000:0:-1:[] 37:3:-1:7,17:3:7/10:0:0000:0:-1:[] 38:3:-1:11,17:0:10/10:0:0000:0:-1:[] 39:3:-1:24,17:0:10/10:0:0000:0:-1:[] 40:3:-1:20,17:0:10/10:0:0000:0:-1:[] 41:3:-1:6,21:0:10/10:0:0000:0:-1:[] 42:3:-1:7,21:0:10/10:0:0000:0:-1:[] 43:3:-1:13,21:0:10/10:0:0000:0:-1:[] 44:3:-1:14,21:0:10/10:0:0000:0:-1:[] 45:3:-1:25,21:0:10/10:0:0000:0:-1:[] 46:3:-1:24,21:0:10/10:0:0000:0:-1:[] 47:3:-1:18,21:0:10/10:0:0000:0:-1:[] 48:3:-1:17,21:0:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:30,13:0:30/30:0:0000:0:-1:[] 53:1:-1:25,4:0:30/30:0:0000:0:-1:[]
+{from:[4,24],id:1,path:[[5,25],[6,26],[7,27],[8,28],[9,29],[10,30],[11,31],[12,31],[13,30],[14,29]],type:"move"}
+{by:1,id:49,type:"cook_wakes"}
+{from:[2,10],id:2,path:[[1,11],[1,12],[1,13],[1,14],[1,15],[1,16],[1,17],[1,18],[1,19],[2,20],[3,21],[4,22]],type:"move"}
+{from:[29,9],id:3,path:[[30,10],[29,11],[28,12],[27,13],[27,14],[28,15],[29,16],[30,17],[30,18],[29,19],[28,20]],type:"move"}
+{from:[29,10],id:4,path:[[28,9]],type:"move"}
+{from:[28,9],id:4,report:{cx:2,damage:1,damage_roll:{bonus:0,faces:[2],label:"degats",total:1},dex_roll:{bonus:0,faces:[6,4],label:"dexterite",total:10},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"6",projectile_name:"fromage blanc",projectile_roll:{bonus:0,faces:[4,2],label:"projectile",total:6},saturated:false,shooter_id:4,target_id:10,threshold:4,trajectory:[[27,9],[26,9]],victim_id:10,watering:false},target_cell:[26,9],type:"shot",victim_cell:[26,9]}
+{from:[28,10],id:5,path:[[27,9],[28,8],[29,7],[30,6]],type:"move"}
+{from:[30,6],id:5,report:{cx:2,damage:3,damage_roll:{bonus:0,faces:[2,1],label:"degats",total:3},dex_roll:{bonus:0,faces:[5,3,2,5],label:"dexterite",total:15},distance:5,hit:true,neutral_reaction:0,ok:true,projectile:"3",projectile_name:"hareng à l'huile",projectile_roll:{bonus:0,faces:[1,2],label:"projectile",total:3},saturated:false,shooter_id:5,target_id:53,threshold:7,trajectory:[[29,5],[28,4],[27,4],[26,4],[25,4]],victim_id:53,watering:false},target_cell:[25,4],type:"shot",victim_cell:[25,4]}
+{from:[15,14],id:6,path:[[16,13]],type:"move"}
+{from:[16,13],id:6,path:[[15,14],[16,15]],type:"move"}
+{from:[28,9],id:4,path:[[27,10],[27,11],[27,12],[27,13],[27,14],[28,15],[29,16]],type:"move"}
+{ids:[13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,43,44,45,46,47,48],type:"neutrals_leave"}
+{from:[7,5],id:25,parallel:true,path:[[7,4],[6,3],[5,2]],type:"move"}
+{from:[24,5],id:27,parallel:true,path:[[24,4],[25,3],[26,2]],type:"move"}
+{from:[25,21],id:45,parallel:true,path:[[26,22],[27,23],[28,24]],type:"move"}
+{from:[6,21],id:41,parallel:true,path:[[5,21],[4,21],[3,22]],type:"move"}
+{from:[24,21],id:46,parallel:true,path:[[25,22],[26,23],[27,24]],type:"move"}
+{from:[7,21],id:42,parallel:true,path:[[6,21],[5,21],[4,21]],type:"move"}
+{from:[5,17],id:19,parallel:true,path:[[4,18],[3,19],[2,20]],type:"move"}
+{from:[26,17],id:22,parallel:true,path:[[27,18],[27,19],[27,20]],type:"move"}
+{from:[11,5],id:26,parallel:true,path:[[10,4],[9,3],[8,2]],type:"move"}
+{from:[20,5],id:28,parallel:true,path:[[21,5],[22,5],[23,5]],type:"move"}
+{from:[6,17],id:20,parallel:true,path:[[5,17],[4,18],[3,19]],type:"move"}
+{from:[25,17],id:23,parallel:true,path:[[26,17],[27,18],[27,19]],type:"move"}
+{from:[24,17],id:39,parallel:true,path:[[25,17],[26,17],[27,18]],type:"move"}
+{from:[7,17],id:37,parallel:true,path:[[6,17],[5,17],[4,18]],type:"move"}
+{from:[24,9],id:31,parallel:true,path:[[25,9]],type:"move"}
+{from:[7,9],id:29,parallel:true,path:[[6,9],[5,9],[4,8]],type:"move"}
+{from:[5,13],id:13,parallel:true,path:[[4,14],[3,15],[2,16]],type:"move"}
+{from:[26,13],id:16,parallel:true,path:[[27,14],[27,15],[27,16]],type:"move"}
+{from:[18,21],id:47,parallel:true,path:[[19,22],[20,23],[21,24]],type:"move"}
+{from:[6,13],id:14,parallel:true,path:[[5,13],[4,14],[3,15]],type:"move"}
+{from:[13,21],id:43,parallel:true,path:[[12,21],[11,21],[10,21]],type:"move"}
+{from:[25,13],id:17,parallel:true,path:[[26,13],[27,14],[27,15]],type:"move"}
+{from:[17,21],id:48,parallel:true,path:[[18,22],[19,23],[20,24]],type:"move"}
+{from:[14,21],id:44,parallel:true,path:[[13,21],[12,21],[11,21]],type:"move"}
+{from:[20,17],id:40,parallel:true,path:[[21,17],[22,17],[23,17]],type:"move"}
+{from:[11,17],id:38,parallel:true,path:[[10,17],[9,17],[8,17]],type:"move"}
+{from:[24,13],id:35,parallel:true,path:[[25,13],[26,13],[27,14]],type:"move"}
+{from:[7,13],id:33,parallel:true,path:[[6,13],[5,13],[4,14]],type:"move"}
+{from:[20,9],id:32,parallel:true,path:[[21,9],[22,9],[23,9]],type:"move"}
+{from:[12,17],id:21,parallel:true,path:[[11,17],[10,17],[9,17]],type:"move"}
+{from:[11,9],id:30,parallel:true,path:[[10,9],[9,9],[8,9]],type:"move"}
+{from:[19,17],id:24,parallel:true,path:[[20,17],[21,17],[22,17]],type:"move"}
+{from:[20,13],id:36,parallel:true,path:[[21,13],[22,13],[23,13]],type:"move"}
+{from:[11,13],id:34,parallel:true,path:[[10,13],[9,13],[8,13]],type:"move"}
+{from:[19,13],id:18,parallel:true,path:[[20,13],[21,13],[22,13]],type:"move"}
+{from:[12,13],id:15,parallel:true,path:[[11,13],[10,13],[9,13]],type:"move"}
+{cell:[28,0],door:"4",id:54,roll:{bonus:0,faces:[4],label:"porte_prof",total:4},type:"spawn"}
+{team:1,turn:5,type:"turn"}
+etat tour=5 bande=1 faits=9 profs=3 cuisinier=true chahut=115,27 | 1:0:0:14,29:0:38/38:2:0010:0:-1:[] 2:0:0:4,22:0:108/113:0:0000:0:-1:[] 3:0:0:28,20:0:62/63:0:0000:0:-1:[] 4:0:0:29,16:0:59/63:0:1000:0:-1:[] 5:0:0:30,6:0:125/125:4:1000:0:-1:[] 6:0:0:16,15:0:27/44:8:0010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:1,10:0:80/90:12:0010:0:-1:[] 9:0:1:15,8:0:38/50:12:0010:0:-1:[] 10:0:1:26,9:0:12/50:12:0010:0:-1:[] 11:0:1:27,6:0:78/100:12:0010:0:-1:[] 12:0:1:15,11:0:32/35:12:0010:0:-1:[] 13:3:-1:2,16:3:10/10:0:0000:0:-1:[] 14:3:-1:3,15:3:10/10:0:0000:0:-1:[] 15:3:-1:9,13:3:10/10:0:0000:0:-1:[] 16:3:-1:27,16:3:10/10:0:0000:0:-1:[] 17:3:-1:27,15:3:10/10:0:0000:0:-1:[] 18:3:-1:22,13:3:10/10:0:0000:0:-1:[] 19:3:-1:2,20:3:10/10:0:0000:0:-1:[] 20:3:-1:3,19:3:10/10:0:0000:0:-1:[] 21:3:-1:9,17:3:10/10:0:0000:0:-1:[] 22:3:-1:27,20:3:10/10:0:0000:0:-1:[] 23:3:-1:27,19:3:10/10:0:0000:0:-1:[] 24:3:-1:22,17:3:10/10:0:0000:0:-1:[] 25:3:-1:5,2:3:10/10:0:0000:0:-1:[] 26:3:-1:8,2:3:10/10:0:0000:0:-1:[] 27:3:-1:26,2:3:10/10:0:0000:0:-1:[] 28:3:-1:23,5:3:10/10:0:0000:0:-1:[] 29:3:-1:4,8:3:10/10:0:0000:0:-1:[] 30:3:-1:8,9:3:10/10:0:0000:0:-1:[] 31:3:-1:25,9:3:10/10:0:0000:0:-1:[] 32:3:-1:23,9:3:10/10:0:0000:0:-1:[] 33:3:-1:4,14:3:10/10:0:0000:0:-1:[] 34:3:-1:8,13:3:10/10:0:0000:0:-1:[] 35:3:-1:27,14:3:10/10:0:0000:0:-1:[] 36:3:-1:23,13:3:10/10:0:0000:0:-1:[] 37:3:-1:4,18:3:7/10:0:0000:0:-1:[] 38:3:-1:8,17:3:10/10:0:0000:0:-1:[] 39:3:-1:27,18:3:10/10:0:0000:0:-1:[] 40:3:-1:23,17:3:10/10:0:0000:0:-1:[] 41:3:-1:3,22:3:10/10:0:0000:0:-1:[] 42:3:-1:4,21:3:10/10:0:0000:0:-1:[] 43:3:-1:10,21:3:10/10:0:0000:0:-1:[] 44:3:-1:11,21:3:10/10:0:0000:0:-1:[] 45:3:-1:28,24:3:10/10:0:0000:0:-1:[] 46:3:-1:27,24:3:10/10:0:0000:0:-1:[] 47:3:-1:21,24:3:10/10:0:0000:0:-1:[] 48:3:-1:20,24:3:10/10:0:0000:0:-1:[] 49:2:-1:16,35:0:90/90:0:0000:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:30,13:0:30/30:0:0000:0:-1:[] 53:1:-1:25,4:0:27/30:0:0000:0:-1:[] 54:1:-1:28,0:0:30/30:0:0000:0:-1:[]
+{from:[1,10],id:8,path:[[1,11],[1,12],[1,13],[1,14],[1,15],[1,16],[2,17]],type:"move"}
+{from:[2,17],id:8,path:[[1,16],[1,15]],type:"move"}
+{from:[15,8],id:9,path:[[14,9],[15,10],[16,11],[16,12],[17,13]],type:"move"}
+{from:[17,13],id:9,path:[[16,12],[15,13]],type:"move"}
+{from:[15,13],id:9,report:{cx:2,damage:3,damage_roll:{bonus:0,faces:[1,2],label:"degats",total:3},dex_roll:{bonus:0,faces:[5,5],label:"dexterite",total:10},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"3",projectile_name:"hareng à l'huile",projectile_roll:{bonus:0,faces:[1,2],label:"projectile",total:3},saturated:false,shooter_id:9,target_id:6,threshold:4,trajectory:[[16,14],[16,15]],victim_id:6,watering:false},target_cell:[16,15],type:"shot",victim_cell:[16,15]}
+{from:[26,9],id:10,path:[[27,9],[28,8],[29,7]],type:"move"}
+{from:[29,7],id:10,path:[[29,8],[30,9]],type:"move"}
+{from:[27,6],id:11,path:[[27,7],[27,8],[28,9]],type:"move"}
+{from:[28,9],id:11,path:[[29,10],[30,11]],type:"move"}
+{from:[30,11],id:11,path:[[29,10],[28,9],[27,9]],type:"move"}
+{from:[27,9],id:11,path:[[28,9],[29,8],[30,7]],type:"move"}
+{from:[15,11],id:12,path:[[15,10],[14,9],[15,8],[15,7]],type:"move"}
+{from:[26,2],id:27,parallel:true,path:[[27,2],[28,1],[29,0]],type:"move"}
+{captives:[],cell:[29,0],id:27,reason:"fuite",type:"exit"}
+{from:[5,2],id:25,parallel:true,path:[[4,1],[3,0]],type:"move"}
+{captives:[],cell:[3,0],id:25,reason:"fuite",type:"exit"}
+{from:[28,24],id:45,parallel:true,path:[[29,25],[30,26],[31,26]],type:"move"}
+{captives:[],cell:[31,26],id:45,reason:"fuite",type:"exit"}
+{from:[3,22],id:41,parallel:true,path:[[2,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:41,reason:"fuite",type:"exit"}
+{from:[27,24],id:46,parallel:true,path:[[28,25],[29,26],[30,27]],type:"move"}
+{from:[4,21],id:42,parallel:true,path:[[3,22],[2,23],[1,24]],type:"move"}
+{from:[23,5],id:28,parallel:true,path:[[24,4],[25,3],[26,2]],type:"move"}
+{from:[2,20],id:19,parallel:true,path:[[1,21],[1,22],[1,23]],type:"move"}
+{from:[27,20],id:22,parallel:true,path:[[27,21],[28,22],[29,23]],type:"move"}
+{from:[8,2],id:26,parallel:true,path:[[7,1],[6,1],[5,1]],type:"move"}
+{from:[3,19],id:20,parallel:true,path:[[2,20],[1,21],[1,22]],type:"move"}
+{from:[27,19],id:23,parallel:true,path:[[27,20],[27,21],[28,22]],type:"move"}
+{from:[4,18],id:37,parallel:true,path:[[3,19],[2,20],[1,21]],type:"move"}
+{from:[27,18],id:39,parallel:true,path:[[27,19],[27,20],[27,21]],type:"move"}
+{from:[4,8],id:29,parallel:true,path:[[4,7],[4,6],[4,5]],type:"move"}
+{from:[27,16],id:16,parallel:true,path:[[26,17],[27,18],[27,19]],type:"move"}
+{from:[2,16],id:13,parallel:true,path:[[1,17],[1,18],[1,19]],type:"move"}
+{from:[10,21],id:43,parallel:true,path:[[9,21],[8,21],[7,21]],type:"move"}
+{from:[21,24],id:47,parallel:true,path:[[22,25],[23,26],[24,27]],type:"move"}
+{from:[3,15],id:14,parallel:true,path:[[2,16],[1,17],[1,18]],type:"move"}
+{from:[27,15],id:17,parallel:true,path:[[27,16],[26,17],[27,18]],type:"move"}
+{from:[25,9],id:31,parallel:true,path:[[26,9],[27,8],[27,7]],type:"move"}
+{from:[20,24],id:48,parallel:true,path:[[21,25],[22,26],[23,27]],type:"move"}
+{from:[11,21],id:44,parallel:true,path:[[10,21],[9,21],[8,21]],type:"move"}
+{from:[23,17],id:40,parallel:true,path:[[24,17],[25,17],[26,17]],type:"move"}
+{from:[8,17],id:38,parallel:true,path:[[7,17],[6,17],[5,17]],type:"move"}
+{from:[27,14],id:35,parallel:true,path:[[27,15],[27,16],[27,17]],type:"move"}
+{from:[4,14],id:33,parallel:true,path:[[3,15],[2,16],[1,17]],type:"move"}
+{from:[8,9],id:30,parallel:true,path:[[7,9],[6,9],[5,9]],type:"move"}
+{from:[22,17],id:24,parallel:true,path:[[23,17],[24,17],[25,17]],type:"move"}
+{from:[9,17],id:21,parallel:true,path:[[8,17],[7,17],[6,17]],type:"move"}
+{from:[23,9],id:32,parallel:true,path:[[24,9],[25,9],[26,9]],type:"move"}
+{from:[23,13],id:36,parallel:true,path:[[24,13],[25,13],[26,13]],type:"move"}
+{from:[8,13],id:34,parallel:true,path:[[7,13],[6,13],[5,13]],type:"move"}
+{from:[22,13],id:18,parallel:true,path:[[23,13],[24,13],[25,13]],type:"move"}
+{from:[9,13],id:15,parallel:true,path:[[8,13],[7,13],[6,13]],type:"move"}
+{from:[30,13],id:52,path:[[29,14],[28,15]],type:"move"}
+{cell:[29,16],id:52,roll:{bonus:0,faces:[4],label:"capture",total:4},success:true,type:"capture",victim_id:4}
+{from:[25,4],id:53,path:[[26,5],[27,6],[28,7],[29,7]],type:"move"}
+{cell:[30,6],id:53,roll:{bonus:0,faces:[3],label:"capture",total:3},success:true,type:"capture",victim_id:5}
+{from:[28,0],id:54,path:[[27,1],[27,2],[26,3],[27,4]],type:"move"}
+{from:[16,35],id:49,path:[[16,34],[15,33],[15,32]],type:"move"}
+{from:[15,32],id:49,report:{cx:0,damage:6,damage_roll:{bonus:0,faces:[6],label:"degats",total:6},dex_roll:{bonus:0,faces:[1,1,3,2],label:"dexterite",total:7},distance:3,hit:true,neutral_reaction:0,ok:true,projectile:"11",projectile_name:"yaourt",projectile_roll:{bonus:0,faces:[6,5],label:"projectile",total:11},saturated:false,shooter_id:49,target_id:1,threshold:3,trajectory:[[14,31],[14,30],[14,29]],victim_id:1,watering:false},target_cell:[14,29],type:"shot",victim_cell:[14,29]}
+{team:0,turn:6,type:"turn"}
+etat tour=6 bande=0 faits=10 profs=3 cuisinier=true chahut=115,30 | 1:0:0:14,29:0:32/38:12:0010:0:-1:[] 2:0:0:4,22:0:108/113:12:0000:0:-1:[] 3:0:0:28,20:0:62/63:12:0000:0:-1:[] 4:0:0:28,15:2:59/63:12:0000:0:52:[] 5:0:0:29,7:2:125/125:12:0000:0:53:[] 6:0:0:16,15:0:24/44:12:0010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:1,15:0:80/90:3:0010:0:-1:[] 9:0:1:15,13:0:38/50:0:1000:0:-1:[] 10:0:1:30,9:0:12/50:7:0010:0:-1:[] 11:0:1:30,7:0:78/100:1:0010:0:-1:[] 12:0:1:15,7:0:32/35:8:0010:0:-1:[] 13:3:-1:1,19:3:10/10:0:0000:0:-1:[] 14:3:-1:1,18:3:10/10:0:0000:0:-1:[] 15:3:-1:6,13:3:10/10:0:0000:0:-1:[] 16:3:-1:27,19:3:10/10:0:0000:0:-1:[] 17:3:-1:27,18:3:10/10:0:0000:0:-1:[] 18:3:-1:25,13:3:10/10:0:0000:0:-1:[] 19:3:-1:1,23:3:10/10:0:0000:0:-1:[] 20:3:-1:1,22:3:10/10:0:0000:0:-1:[] 21:3:-1:6,17:3:10/10:0:0000:0:-1:[] 22:3:-1:29,23:3:10/10:0:0000:0:-1:[] 23:3:-1:28,22:3:10/10:0:0000:0:-1:[] 24:3:-1:25,17:3:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:5,1:3:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:26,2:3:10/10:0:0000:0:-1:[] 29:3:-1:4,5:3:10/10:0:0000:0:-1:[] 30:3:-1:5,9:3:10/10:0:0000:0:-1:[] 31:3:-1:27,7:3:10/10:0:0000:0:-1:[] 32:3:-1:26,9:3:10/10:0:0000:0:-1:[] 33:3:-1:1,17:3:10/10:0:0000:0:-1:[] 34:3:-1:5,13:3:10/10:0:0000:0:-1:[] 35:3:-1:27,17:3:10/10:0:0000:0:-1:[] 36:3:-1:26,13:3:10/10:0:0000:0:-1:[] 37:3:-1:1,21:3:7/10:0:0000:0:-1:[] 38:3:-1:5,17:3:10/10:0:0000:0:-1:[] 39:3:-1:27,21:3:10/10:0:0000:0:-1:[] 40:3:-1:26,17:3:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:1,24:3:10/10:0:0000:0:-1:[] 43:3:-1:7,21:3:10/10:0:0000:0:-1:[] 44:3:-1:8,21:3:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:30,27:3:10/10:0:0000:0:-1:[] 47:3:-1:24,27:3:10/10:0:0000:0:-1:[] 48:3:-1:23,27:3:10/10:0:0000:0:-1:[] 49:2:-1:15,32:0:90/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:28,15:0:30/30:0:0000:0:-1:[4] 53:1:-1:29,7:0:27/30:0:0000:0:-1:[5] 54:1:-1:27,4:0:30/30:0:0000:0:-1:[]
+{from:[14,29],id:1,path:[[15,29]],type:"move"}
+{from:[15,29],id:1,path:[[16,30]],type:"move"}
+{from:[16,30],id:1,report:{cx:3,damage:12,damage_roll:{bonus:0,faces:[5,2,3,2],label:"degats",total:12},dex_roll:{bonus:1,faces:[4],label:"dexterite",total:5},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"8",projectile_name:"tripes à la mode de Caen",projectile_roll:{bonus:0,faces:[6,2],label:"projectile",total:8},saturated:false,shooter_id:1,target_id:49,threshold:5,trajectory:[[15,31],[15,32]],victim_id:49,watering:false},target_cell:[15,32],type:"shot",victim_cell:[15,32]}
+{from:[4,22],id:2,path:[[4,23],[5,24],[6,25],[7,26]],type:"move"}
+{from:[28,20],id:3,path:[[28,21],[27,22],[26,23],[25,24],[24,25],[23,26],[22,27],[23,28],[22,29]],type:"move"}
+{from:[16,15],id:6,path:[[16,14]],type:"move"}
+{from:[16,14],id:6,path:[[16,15]],type:"move"}
+{from:[16,15],id:6,path:[[15,14],[14,13],[13,13]],type:"move"}
+{from:[13,13],id:6,path:[[14,13]],type:"move"}
+{from:[14,13],id:6,path:[[13,13]],type:"move"}
+{from:[13,13],id:6,report:{cx:3,damage:11,damage_roll:{bonus:0,faces:[4,4,1,2],label:"degats",total:11},dex_roll:{bonus:3,faces:[3],label:"dexterite",total:6},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"8",projectile_name:"tripes à la mode de Caen",projectile_roll:{bonus:0,faces:[5,3],label:"projectile",total:8},saturated:false,shooter_id:6,target_id:9,threshold:5,trajectory:[[14,13],[15,13]],victim_id:9,watering:false},target_cell:[15,13],type:"shot",victim_cell:[15,13]}
+{from:[16,30],id:1,path:[[16,29]],type:"move"}
+{from:[30,27],id:46,parallel:true,path:[[31,26]],type:"move"}
+{captives:[],cell:[31,26],id:46,reason:"fuite",type:"exit"}
+{from:[1,24],id:42,parallel:true,path:[[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:42,reason:"fuite",type:"exit"}
+{from:[1,23],id:19,parallel:true,path:[[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:19,reason:"fuite",type:"exit"}
+{from:[29,23],id:22,parallel:true,path:[[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:22,reason:"fuite",type:"exit"}
+{from:[5,1],id:26,parallel:true,path:[[4,1],[3,0]],type:"move"}
+{captives:[],cell:[3,0],id:26,reason:"fuite",type:"exit"}
+{from:[26,2],id:28,parallel:true,path:[[27,1],[28,0]],type:"move"}
+{captives:[],cell:[28,0],id:28,reason:"fuite",type:"exit"}
+{from:[1,22],id:20,parallel:true,path:[[1,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:20,reason:"fuite",type:"exit"}
+{from:[28,22],id:23,parallel:true,path:[[29,23],[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:23,reason:"fuite",type:"exit"}
+{from:[27,21],id:39,parallel:true,path:[[28,22],[29,23],[30,24]],type:"move"}
+{from:[1,21],id:37,parallel:true,path:[[1,22],[1,23],[1,24]],type:"move"}
+{from:[4,5],id:29,parallel:true,path:[[4,4],[4,3],[4,2]],type:"move"}
+{from:[1,19],id:13,parallel:true,path:[[1,20],[1,21],[1,22]],type:"move"}
+{from:[27,19],id:16,parallel:true,path:[[27,20],[27,21],[28,22]],type:"move"}
+{from:[24,27],id:47,parallel:true,path:[[25,28],[26,29],[27,30]],type:"move"}
+{from:[7,21],id:43,parallel:true,path:[[6,21],[5,21],[4,21]],type:"move"}
+{from:[27,7],id:31,parallel:true,path:[[27,6],[27,5],[26,4]],type:"move"}
+{from:[27,18],id:17,parallel:true,path:[[27,19],[27,20],[27,21]],type:"move"}
+{from:[1,18],id:14,parallel:true,path:[[1,19],[1,20],[1,21]],type:"move"}
+{from:[1,17],id:33,parallel:true,path:[[1,18],[1,19],[1,20]],type:"move"}
+{from:[27,17],id:35,parallel:true,path:[[27,18],[27,19],[27,20]],type:"move"}
+{from:[5,17],id:38,parallel:true,path:[[4,18],[3,19],[2,20]],type:"move"}
+{from:[26,17],id:40,parallel:true,path:[[27,18],[27,19],[28,20]],type:"move"}
+{from:[8,21],id:44,parallel:true,path:[[7,21],[6,21],[5,21]],type:"move"}
+{from:[23,27],id:48,parallel:true,path:[[24,28],[25,29],[26,30]],type:"move"}
+{from:[5,9],id:30,parallel:true,path:[[4,8],[4,7],[4,6]],type:"move"}
+{from:[26,9],id:32,parallel:true,path:[[27,8],[27,7],[27,6]],type:"move"}
+{from:[25,17],id:24,parallel:true,path:[[26,17],[27,18],[27,19]],type:"move"}
+{from:[6,17],id:21,parallel:true,path:[[5,17],[4,18],[3,19]],type:"move"}
+{from:[5,13],id:34,parallel:true,path:[[4,14],[3,15],[2,16]],type:"move"}
+{from:[26,13],id:36,parallel:true,path:[[27,14],[27,15],[27,16]],type:"move"}
+{from:[25,13],id:18,parallel:true,path:[[26,13],[27,14],[27,15]],type:"move"}
+{from:[6,13],id:15,parallel:true,path:[[5,13],[4,14],[3,15]],type:"move"}
+{team:1,turn:6,type:"turn"}
+etat tour=6 bande=1 faits=11 profs=3 cuisinier=true chahut=126,30 | 1:0:0:16,29:0:32/38:5:1010:0:-1:[] 2:0:0:7,26:0:108/113:8:0000:0:-1:[] 3:0:0:22,29:0:62/63:2:0000:0:-1:[] 4:0:0:28,15:2:59/63:12:0000:0:52:[] 5:0:0:29,7:2:125/125:12:0000:0:53:[] 6:0:0:13,13:0:24/44:0:1000:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:1,15:0:80/90:12:0010:0:-1:[] 9:0:1:15,13:0:27/50:12:0000:0:-1:[] 10:0:1:30,9:0:12/50:12:0010:0:-1:[] 11:0:1:30,7:0:78/100:12:0010:0:-1:[] 12:0:1:15,7:0:32/35:12:0010:0:-1:[] 13:3:-1:1,22:3:10/10:0:0000:0:-1:[] 14:3:-1:1,21:3:10/10:0:0000:0:-1:[] 15:3:-1:3,15:3:10/10:0:0000:0:-1:[] 16:3:-1:28,22:3:10/10:0:0000:0:-1:[] 17:3:-1:27,21:3:10/10:0:0000:0:-1:[] 18:3:-1:27,15:3:10/10:0:0000:0:-1:[] 19:3:-1:0,25:5:10/10:0:0000:0:-1:[] 20:3:-1:0,25:5:10/10:0:0000:0:-1:[] 21:3:-1:3,19:3:10/10:0:0000:0:-1:[] 22:3:-1:31,25:5:10/10:0:0000:0:-1:[] 23:3:-1:31,25:5:10/10:0:0000:0:-1:[] 24:3:-1:27,19:3:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:3,0:5:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:28,0:5:10/10:0:0000:0:-1:[] 29:3:-1:4,2:3:10/10:0:0000:0:-1:[] 30:3:-1:4,6:3:10/10:0:0000:0:-1:[] 31:3:-1:26,4:3:10/10:0:0000:0:-1:[] 32:3:-1:27,6:3:10/10:0:0000:0:-1:[] 33:3:-1:1,20:3:10/10:0:0000:0:-1:[] 34:3:-1:2,16:3:10/10:0:0000:0:-1:[] 35:3:-1:27,20:3:10/10:0:0000:0:-1:[] 36:3:-1:27,16:3:10/10:0:0000:0:-1:[] 37:3:-1:1,24:3:7/10:0:0000:0:-1:[] 38:3:-1:2,20:3:10/10:0:0000:0:-1:[] 39:3:-1:30,24:3:10/10:0:0000:0:-1:[] 40:3:-1:28,20:3:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:0,25:5:10/10:0:0000:0:-1:[] 43:3:-1:4,21:3:10/10:0:0000:0:-1:[] 44:3:-1:5,21:3:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:31,26:5:10/10:0:0000:0:-1:[] 47:3:-1:27,30:3:10/10:0:0000:0:-1:[] 48:3:-1:26,30:3:10/10:0:0000:0:-1:[] 49:2:-1:15,32:0:78/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:28,15:0:30/30:0:0000:0:-1:[4] 53:1:-1:29,7:0:27/30:0:0000:0:-1:[5] 54:1:-1:27,4:0:30/30:0:0000:0:-1:[]
+{from:[1,15],id:8,path:[[1,16],[1,17],[1,18],[2,19],[3,20],[2,21],[2,22],[3,23]],type:"move"}
+{from:[3,23],id:8,report:{cx:1,damage:5,damage_roll:{bonus:0,faces:[2,3],label:"degats",total:5},dex_roll:{bonus:0,faces:[3,4,5],label:"dexterite",total:12},distance:4,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[2,5],label:"projectile",total:7},saturated:false,shooter_id:8,target_id:2,threshold:5,trajectory:[[4,24],[5,25],[6,26],[7,26]],victim_id:2,watering:false},target_cell:[7,26],type:"shot",victim_cell:[7,26]}
+{from:[15,13],id:9,path:[[15,12],[16,11]],type:"move"}
+{from:[30,9],id:10,path:[[29,10],[28,11],[28,12],[29,13]],type:"move"}
+{from:[30,7],id:11,path:[[29,6],[28,5]],type:"move"}
+{from:[15,7],id:12,path:[[15,6],[15,5],[15,4],[16,3]],type:"move"}
+{from:[30,24],id:39,parallel:true,path:[[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:39,reason:"fuite",type:"exit"}
+{from:[1,24],id:37,parallel:true,path:[[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:37,reason:"fuite",type:"exit"}
+{from:[4,2],id:29,parallel:true,path:[[4,1],[3,0]],type:"move"}
+{captives:[],cell:[3,0],id:29,reason:"fuite",type:"exit"}
+{from:[1,22],id:13,parallel:true,path:[[1,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:13,reason:"fuite",type:"exit"}
+{from:[28,22],id:16,parallel:true,path:[[29,23],[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:16,reason:"fuite",type:"exit"}
+{from:[1,21],id:14,parallel:true,path:[[1,22],[1,23],[1,24]],type:"move"}
+{from:[27,21],id:17,parallel:true,path:[[28,22],[29,23],[30,24]],type:"move"}
+{from:[27,30],id:47,parallel:true,path:[[28,31],[29,32],[30,33]],type:"move"}
+{from:[4,21],id:43,parallel:true,path:[[3,22],[2,23]],type:"move"}
+{from:[26,4],id:31,parallel:true,path:[[26,3],[26,2],[27,1]],type:"move"}
+{from:[26,30],id:48,parallel:true,path:[[27,31],[28,32],[29,33]],type:"move"}
+{from:[5,21],id:44,parallel:true,path:[[4,21],[3,22]],type:"move"}
+{from:[28,20],id:40,parallel:true,path:[[27,21],[28,22],[29,23]],type:"move"}
+{from:[2,20],id:38,parallel:true,path:[[1,21],[1,22],[1,23]],type:"move"}
+{from:[27,20],id:35,parallel:true,path:[[28,21],[29,22],[30,23]],type:"move"}
+{from:[1,20],id:33,parallel:true,path:[[1,21],[1,22]],type:"move"}
+{from:[27,6],id:32,parallel:true,path:[[27,5],[26,4],[26,3]],type:"move"}
+{from:[4,6],id:30,parallel:true,path:[[4,5],[4,4],[4,3]],type:"move"}
+{from:[27,19],id:24,parallel:true,path:[[27,20],[27,21],[28,22]],type:"move"}
+{from:[3,19],id:21,parallel:true,path:[[2,20],[1,21],[2,22]],type:"move"}
+{from:[27,16],id:36,parallel:true,path:[[26,17],[27,18],[27,19]],type:"move"}
+{from:[2,16],id:34,parallel:true,path:[[1,17],[1,18],[1,19]],type:"move"}
+{from:[27,15],id:18,parallel:true,path:[[27,16],[26,17],[27,18]],type:"move"}
+{from:[3,15],id:15,parallel:true,path:[[2,16],[1,17],[1,18]],type:"move"}
+{captives:[4],from:[28,15],id:52,path:[[27,16],[27,17],[28,18],[28,19]],type:"move"}
+{captives:[5],from:[29,7],id:53,path:[[29,6],[29,5],[29,4],[29,3]],type:"move"}
+{cell:[28,5],id:54,roll:{bonus:0,faces:[3],label:"capture",total:3},success:true,type:"capture",victim_id:11}
+{cell:[31,32],door:"6",id:55,roll:{bonus:0,faces:[6],label:"porte_prof",total:6},type:"spawn"}
+{from:[15,32],id:49,path:[[15,31],[16,30]],type:"move"}
+{cell:[16,29],id:49,roll:{bonus:0,faces:[6],label:"plongeon",total:6},success:false,type:"plunge",victim_id:1}
+{team:0,turn:7,type:"turn"}
+etat tour=7 bande=0 faits=12 profs=4 cuisinier=true chahut=126,35 | 1:0:0:16,29:0:32/38:12:0010:0:-1:[] 2:0:0:7,26:0:103/113:12:0000:0:-1:[] 3:0:0:22,29:0:62/63:12:0000:0:-1:[] 4:0:0:28,19:2:59/63:12:0000:0:52:[] 5:0:0:29,3:2:125/125:12:0000:0:53:[] 6:0:0:13,13:0:24/44:12:0000:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:3,23:0:80/90:0:1000:0:-1:[] 9:0:1:16,11:0:27/50:10:0000:0:-1:[] 10:0:1:29,13:0:12/50:8:0010:0:-1:[] 11:0:1:27,4:2:78/100:10:0010:0:54:[] 12:0:1:16,3:0:32/35:8:0010:0:-1:[] 13:3:-1:0,25:5:10/10:0:0000:0:-1:[] 14:3:-1:1,24:3:10/10:0:0000:0:-1:[] 15:3:-1:1,18:3:10/10:0:0000:0:-1:[] 16:3:-1:31,25:5:10/10:0:0000:0:-1:[] 17:3:-1:30,24:3:10/10:0:0000:0:-1:[] 18:3:-1:27,18:3:10/10:0:0000:0:-1:[] 19:3:-1:0,25:5:10/10:0:0000:0:-1:[] 20:3:-1:0,25:5:10/10:0:0000:0:-1:[] 21:3:-1:2,22:3:10/10:0:0000:0:-1:[] 22:3:-1:31,25:5:10/10:0:0000:0:-1:[] 23:3:-1:31,25:5:10/10:0:0000:0:-1:[] 24:3:-1:28,22:3:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:3,0:5:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:28,0:5:10/10:0:0000:0:-1:[] 29:3:-1:3,0:5:10/10:0:0000:0:-1:[] 30:3:-1:4,3:3:10/10:0:0000:0:-1:[] 31:3:-1:27,1:3:10/10:0:0000:0:-1:[] 32:3:-1:26,3:3:10/10:0:0000:0:-1:[] 33:3:-1:1,22:3:10/10:0:0000:0:-1:[] 34:3:-1:1,19:3:10/10:0:0000:0:-1:[] 35:3:-1:30,23:3:10/10:0:0000:0:-1:[] 36:3:-1:27,19:3:10/10:0:0000:0:-1:[] 37:3:-1:0,25:5:7/10:0:0000:0:-1:[] 38:3:-1:1,23:3:10/10:0:0000:0:-1:[] 39:3:-1:31,25:5:10/10:0:0000:0:-1:[] 40:3:-1:29,23:3:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:0,25:5:10/10:0:0000:0:-1:[] 43:3:-1:2,23:3:10/10:0:0000:0:-1:[] 44:3:-1:3,22:3:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:31,26:5:10/10:0:0000:0:-1:[] 47:3:-1:30,33:3:10/10:0:0000:0:-1:[] 48:3:-1:29,33:3:10/10:0:0000:0:-1:[] 49:2:-1:16,30:0:78/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:28,19:0:30/30:0:0000:0:-1:[4] 53:1:-1:29,3:0:27/30:0:0000:0:-1:[5] 54:1:-1:27,4:0:30/30:0:0000:0:-1:[11] 55:1:-1:31,32:0:30/30:0:0000:0:-1:[]
+{from:[16,29],id:1,path:[[15,29],[14,30],[14,31]],type:"move"}
+{from:[14,31],id:1,path:[[13,32],[14,33],[15,34]],type:"move"}
+{from:[15,34],id:1,path:[[14,33],[13,34]],type:"move"}
+{from:[13,34],id:1,path:[[14,34],[15,33],[16,32],[17,31]],type:"move"}
+{from:[7,26],id:2,path:[[7,27],[8,28],[9,29],[10,30],[11,31],[12,32],[13,32],[14,31]],type:"move"}
+{from:[14,31],id:2,report:{cx:0,damage:5,damage_roll:{bonus:0,faces:[5],label:"degats",total:5},dex_roll:{bonus:0,faces:[4,2,5],label:"dexterite",total:11},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"4",projectile_name:"macédoine de légumes",projectile_roll:{bonus:0,faces:[2,2],label:"projectile",total:4},saturated:false,shooter_id:2,target_id:49,threshold:2,trajectory:[[15,30],[16,30]],victim_id:49,watering:false},target_cell:[16,30],type:"shot",victim_cell:[16,30]}
+{from:[22,29],id:3,path:[[21,30],[20,31],[19,32],[20,33],[21,34],[22,35]],type:"move"}
+{from:[22,35],id:3,path:[[22,34],[22,33]],type:"move"}
+{from:[13,13],id:6,path:[[14,13],[15,14],[15,15],[15,16],[14,17],[15,18],[15,19],[15,20],[14,21],[13,21],[12,22],[11,23]],type:"move"}
+{from:[1,24],id:14,parallel:true,path:[[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:14,reason:"fuite",type:"exit"}
+{from:[30,24],id:17,parallel:true,path:[[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:17,reason:"fuite",type:"exit"}
+{from:[30,33],id:47,parallel:true,path:[[31,33]],type:"move"}
+{captives:[],cell:[31,33],id:47,reason:"fuite",type:"exit"}
+{from:[27,1],id:31,parallel:true,path:[[28,0]],type:"move"}
+{captives:[],cell:[28,0],id:31,reason:"fuite",type:"exit"}
+{from:[29,33],id:48,parallel:true,path:[[30,34],[31,33]],type:"move"}
+{captives:[],cell:[31,33],id:48,reason:"fuite",type:"exit"}
+{from:[2,23],id:43,parallel:true,path:[[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:43,reason:"fuite",type:"exit"}
+{from:[29,23],id:40,parallel:true,path:[[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:40,reason:"fuite",type:"exit"}
+{from:[1,23],id:38,parallel:true,path:[[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:38,reason:"fuite",type:"exit"}
+{from:[30,23],id:35,parallel:true,path:[[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:35,reason:"fuite",type:"exit"}
+{from:[1,22],id:33,parallel:true,path:[[1,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:33,reason:"fuite",type:"exit"}
+{from:[26,3],id:32,parallel:true,path:[[26,2],[27,1],[28,0]],type:"move"}
+{captives:[],cell:[28,0],id:32,reason:"fuite",type:"exit"}
+{from:[4,3],id:30,parallel:true,path:[[4,2],[4,1],[3,0]],type:"move"}
+{captives:[],cell:[3,0],id:30,reason:"fuite",type:"exit"}
+{from:[28,22],id:24,parallel:true,path:[[29,23],[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:24,reason:"fuite",type:"exit"}
+{from:[2,22],id:21,parallel:true,path:[[1,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:21,reason:"fuite",type:"exit"}
+{from:[3,22],id:44,parallel:true,path:[[2,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:44,reason:"fuite",type:"exit"}
+{from:[1,19],id:34,parallel:true,path:[[1,20],[1,21],[1,22]],type:"move"}
+{from:[27,19],id:36,parallel:true,path:[[27,20],[27,21],[28,22]],type:"move"}
+{from:[27,18],id:18,parallel:true,path:[[27,19],[27,20],[27,21]],type:"move"}
+{from:[1,18],id:15,parallel:true,path:[[1,19],[1,20],[1,21]],type:"move"}
+{team:1,turn:7,type:"turn"}
+etat tour=7 bande=1 faits=13 profs=4 cuisinier=true chahut=126,35 | 1:0:0:17,31:0:32/38:0:0010:0:-1:[] 2:0:0:14,31:0:103/113:0:1010:0:-1:[] 3:0:0:22,33:0:62/63:4:0010:0:-1:[] 4:0:0:28,19:2:59/63:12:0000:0:52:[] 5:0:0:29,3:2:125/125:12:0000:0:53:[] 6:0:0:11,23:0:24/44:0:0000:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:3,23:0:80/90:12:0000:0:-1:[] 9:0:1:16,11:0:27/50:12:0000:0:-1:[] 10:0:1:29,13:0:12/50:12:0010:0:-1:[] 11:0:1:27,4:2:78/100:12:0010:0:54:[] 12:0:1:16,3:0:32/35:12:0010:0:-1:[] 13:3:-1:0,25:5:10/10:0:0000:0:-1:[] 14:3:-1:0,25:5:10/10:0:0000:0:-1:[] 15:3:-1:1,21:3:10/10:0:0000:0:-1:[] 16:3:-1:31,25:5:10/10:0:0000:0:-1:[] 17:3:-1:31,25:5:10/10:0:0000:0:-1:[] 18:3:-1:27,21:3:10/10:0:0000:0:-1:[] 19:3:-1:0,25:5:10/10:0:0000:0:-1:[] 20:3:-1:0,25:5:10/10:0:0000:0:-1:[] 21:3:-1:0,25:5:10/10:0:0000:0:-1:[] 22:3:-1:31,25:5:10/10:0:0000:0:-1:[] 23:3:-1:31,25:5:10/10:0:0000:0:-1:[] 24:3:-1:31,25:5:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:3,0:5:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:28,0:5:10/10:0:0000:0:-1:[] 29:3:-1:3,0:5:10/10:0:0000:0:-1:[] 30:3:-1:3,0:5:10/10:0:0000:0:-1:[] 31:3:-1:28,0:5:10/10:0:0000:0:-1:[] 32:3:-1:28,0:5:10/10:0:0000:0:-1:[] 33:3:-1:0,25:5:10/10:0:0000:0:-1:[] 34:3:-1:1,22:3:10/10:0:0000:0:-1:[] 35:3:-1:31,25:5:10/10:0:0000:0:-1:[] 36:3:-1:28,22:3:10/10:0:0000:0:-1:[] 37:3:-1:0,25:5:7/10:0:0000:0:-1:[] 38:3:-1:0,25:5:10/10:0:0000:0:-1:[] 39:3:-1:31,25:5:10/10:0:0000:0:-1:[] 40:3:-1:31,25:5:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:0,25:5:10/10:0:0000:0:-1:[] 43:3:-1:0,25:5:10/10:0:0000:0:-1:[] 44:3:-1:0,25:5:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:31,26:5:10/10:0:0000:0:-1:[] 47:3:-1:31,33:5:10/10:0:0000:0:-1:[] 48:3:-1:31,33:5:10/10:0:0000:0:-1:[] 49:2:-1:16,30:0:73/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:28,19:0:30/30:0:0000:0:-1:[4] 53:1:-1:29,3:0:27/30:0:0000:0:-1:[5] 54:1:-1:27,4:0:30/30:0:0000:0:-1:[11] 55:1:-1:31,32:0:30/30:0:0000:0:-1:[]
+{from:[3,23],id:8,path:[[4,24],[5,23],[6,22],[7,21]],type:"move"}
+{from:[16,11],id:9,path:[[15,12],[14,13],[15,14],[15,15],[15,16],[14,17],[15,18],[15,19],[15,20],[16,21],[17,22]],type:"move"}
+{from:[29,13],id:10,path:[[28,14],[28,15],[29,16],[30,17],[30,18],[29,19],[30,20]],type:"move"}
+{from:[30,20],id:10,path:[[29,21]],type:"move"}
+{from:[29,21],id:10,report:{cx:0,dex_roll:{bonus:0,faces:[5,2],label:"dexterite",total:7},distance:12,hit:false,landing_cell:[22,32],ok:true,projectile:"9",projectile_name:"camembert gluant",projectile_roll:{bonus:0,faces:[5,4],label:"projectile",total:9},shooter_id:10,target_id:3,threshold:12,trajectory:[[28,22],[27,23],[26,24],[25,25],[24,26],[23,27],[22,28],[22,29],[22,30],[22,31],[22,32],[22,33]],victim_id:-1,watering:false},target_cell:[22,33],type:"shot",victim_cell:[22,32]}
+{from:[16,3],id:12,path:[[15,3],[14,2]],type:"move"}
+{from:[1,22],id:34,parallel:true,path:[[1,23],[1,24],[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:34,reason:"fuite",type:"exit"}
+{from:[28,22],id:36,parallel:true,path:[[29,23],[30,24],[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:36,reason:"fuite",type:"exit"}
+{from:[1,21],id:15,parallel:true,path:[[1,22],[1,23],[1,24]],type:"move"}
+{from:[27,21],id:18,parallel:true,path:[[28,22],[29,23],[30,24]],type:"move"}
+{captives:[4],from:[28,19],id:52,path:[[27,20],[27,21],[28,22],[29,23]],type:"move"}
+{captives:[5],from:[29,3],id:53,path:[[29,2],[29,1],[29,0]],type:"move"}
+{captives:[5],cell:[29,0],id:53,reason:"prof",type:"exit"}
+{captives:[11],from:[27,4],id:54,path:[[27,3],[27,2],[27,1],[28,0]],type:"move"}
+{captives:[11],cell:[28,0],id:54,reason:"prof",type:"exit"}
+{from:[31,32],id:55,path:[[30,31],[29,30],[28,29],[27,28]],type:"move"}
+{cell:[17,31],id:49,roll:{bonus:0,faces:[5],label:"plongeon",total:5},success:false,type:"plunge",victim_id:1}
+{team:0,turn:8,type:"turn"}
+etat tour=8 bande=0 faits=14 profs=4 cuisinier=true chahut=126,35 | 1:0:0:17,31:0:32/38:12:0010:0:-1:[] 2:0:0:14,31:0:103/113:12:0010:0:-1:[] 3:0:0:22,33:0:62/63:12:0010:0:-1:[] 4:0:0:29,23:2:59/63:12:0000:0:52:[] 5:0:0:29,0:5:125/125:12:0000:0:-1:[] 6:0:0:11,23:0:24/44:12:0000:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:7,21:0:80/90:8:0000:0:-1:[] 9:0:1:17,22:0:27/50:1:0000:0:-1:[] 10:0:1:29,21:0:12/50:0:1000:0:-1:[] 11:0:1:28,0:5:78/100:12:0010:0:-1:[] 12:0:1:14,2:0:32/35:9:0010:0:-1:[] 13:3:-1:0,25:5:10/10:0:0000:0:-1:[] 14:3:-1:0,25:5:10/10:0:0000:0:-1:[] 15:3:-1:1,24:3:10/10:0:0000:0:-1:[] 16:3:-1:31,25:5:10/10:0:0000:0:-1:[] 17:3:-1:31,25:5:10/10:0:0000:0:-1:[] 18:3:-1:30,24:3:10/10:0:0000:0:-1:[] 19:3:-1:0,25:5:10/10:0:0000:0:-1:[] 20:3:-1:0,25:5:10/10:0:0000:0:-1:[] 21:3:-1:0,25:5:10/10:0:0000:0:-1:[] 22:3:-1:31,25:5:10/10:0:0000:0:-1:[] 23:3:-1:31,25:5:10/10:0:0000:0:-1:[] 24:3:-1:31,25:5:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:3,0:5:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:28,0:5:10/10:0:0000:0:-1:[] 29:3:-1:3,0:5:10/10:0:0000:0:-1:[] 30:3:-1:3,0:5:10/10:0:0000:0:-1:[] 31:3:-1:28,0:5:10/10:0:0000:0:-1:[] 32:3:-1:28,0:5:10/10:0:0000:0:-1:[] 33:3:-1:0,25:5:10/10:0:0000:0:-1:[] 34:3:-1:0,25:5:10/10:0:0000:0:-1:[] 35:3:-1:31,25:5:10/10:0:0000:0:-1:[] 36:3:-1:31,25:5:10/10:0:0000:0:-1:[] 37:3:-1:0,25:5:7/10:0:0000:0:-1:[] 38:3:-1:0,25:5:10/10:0:0000:0:-1:[] 39:3:-1:31,25:5:10/10:0:0000:0:-1:[] 40:3:-1:31,25:5:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:0,25:5:10/10:0:0000:0:-1:[] 43:3:-1:0,25:5:10/10:0:0000:0:-1:[] 44:3:-1:0,25:5:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:31,26:5:10/10:0:0000:0:-1:[] 47:3:-1:31,33:5:10/10:0:0000:0:-1:[] 48:3:-1:31,33:5:10/10:0:0000:0:-1:[] 49:2:-1:16,30:0:73/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:29,23:0:30/30:0:0000:0:-1:[4] 53:1:-1:29,0:5:27/30:0:0000:0:-1:[] 54:1:-1:28,0:5:30/30:0:0000:0:-1:[] 55:1:-1:27,28:0:30/30:0:0000:0:-1:[]
+{from:[17,31],id:1,path:[[18,32],[19,33],[20,32],[21,31],[22,30],[23,29],[24,28],[25,27]],type:"move"}
+{from:[25,27],id:1,report:{cx:3,dex_roll:{bonus:1,faces:[4],label:"dexterite",total:5},distance:4,hit:false,landing_cell:[28,24],ok:true,projectile:"8",projectile_name:"tripes à la mode de Caen",projectile_roll:{bonus:0,faces:[6,2],label:"projectile",total:8},shooter_id:1,target_id:52,threshold:7,trajectory:[[26,26],[27,25],[28,24],[29,23]],victim_id:-1,watering:false},target_cell:[29,23],type:"shot",victim_cell:[28,24]}
+{from:[14,31],id:2,path:[[15,32],[16,32],[17,33],[18,34],[19,33],[20,32],[21,31],[22,30]],type:"move"}
+{from:[22,30],id:2,report:{cx:1,damage:9,damage_roll:{bonus:0,faces:[4,5],label:"degats",total:9},dex_roll:{bonus:0,faces:[2,5,1],label:"dexterite",total:8},distance:7,hit:true,neutral_reaction:0,ok:true,projectile:"7",projectile_name:"dinde aux marrons",projectile_roll:{bonus:0,faces:[5,2],label:"projectile",total:7},saturated:false,shooter_id:2,target_id:52,threshold:8,trajectory:[[23,29],[24,28],[25,27],[26,26],[27,25],[28,24],[29,23]],victim_id:52,watering:false},target_cell:[29,23],type:"shot",victim_cell:[29,23]}
+{from:[22,33],id:3,path:[[22,32],[22,31],[23,30],[24,29],[25,28],[26,27],[26,26],[27,25]],type:"move"}
+{from:[27,25],id:3,report:{cx:0,damage:6,damage_roll:{bonus:0,faces:[6],label:"degats",total:6},dex_roll:{bonus:0,faces:[5,5],label:"dexterite",total:10},distance:2,hit:true,neutral_reaction:0,ok:true,projectile:"9",projectile_name:"camembert gluant",projectile_roll:{bonus:0,faces:[6,3],label:"projectile",total:9},saturated:false,shooter_id:3,target_id:52,threshold:2,trajectory:[[28,24],[29,23]],victim_id:52,watering:false},target_cell:[29,23],type:"shot",victim_cell:[29,23]}
+{from:[11,23],id:6,path:[[10,24],[9,25],[8,26],[7,27],[6,28],[5,29],[4,30],[5,31],[6,32],[7,33],[8,34],[9,35]],type:"move"}
+{from:[1,24],id:15,parallel:true,path:[[0,25]],type:"move"}
+{captives:[],cell:[0,25],id:15,reason:"fuite",type:"exit"}
+{from:[30,24],id:18,parallel:true,path:[[31,25]],type:"move"}
+{captives:[],cell:[31,25],id:18,reason:"fuite",type:"exit"}
+{cell:[31,25],door:"5",id:56,roll:{bonus:0,faces:[5],label:"porte_prof",total:5},type:"spawn"}
+{team:1,turn:8,type:"turn"}
+etat tour=8 bande=1 faits=15 profs=5 cuisinier=true chahut=126,35 | 1:0:0:25,27:0:32/38:0:1000:0:-1:[] 2:0:0:22,30:0:103/113:0:1000:0:-1:[] 3:0:0:27,25:0:62/63:0:1000:0:-1:[] 4:0:0:29,23:2:59/63:12:0000:0:52:[] 5:0:0:29,0:5:125/125:12:0000:0:-1:[] 6:0:0:9,35:0:24/44:0:0010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:7,21:0:80/90:12:0000:0:-1:[] 9:0:1:17,22:0:27/50:12:0000:0:-1:[] 10:0:1:29,21:0:12/50:12:0000:0:-1:[] 11:0:1:28,0:5:78/100:12:0010:0:-1:[] 12:0:1:14,2:0:32/35:12:0010:0:-1:[] 13:3:-1:0,25:5:10/10:0:0000:0:-1:[] 14:3:-1:0,25:5:10/10:0:0000:0:-1:[] 15:3:-1:0,25:5:10/10:0:0000:0:-1:[] 16:3:-1:31,25:5:10/10:0:0000:0:-1:[] 17:3:-1:31,25:5:10/10:0:0000:0:-1:[] 18:3:-1:31,25:5:10/10:0:0000:0:-1:[] 19:3:-1:0,25:5:10/10:0:0000:0:-1:[] 20:3:-1:0,25:5:10/10:0:0000:0:-1:[] 21:3:-1:0,25:5:10/10:0:0000:0:-1:[] 22:3:-1:31,25:5:10/10:0:0000:0:-1:[] 23:3:-1:31,25:5:10/10:0:0000:0:-1:[] 24:3:-1:31,25:5:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:3,0:5:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:28,0:5:10/10:0:0000:0:-1:[] 29:3:-1:3,0:5:10/10:0:0000:0:-1:[] 30:3:-1:3,0:5:10/10:0:0000:0:-1:[] 31:3:-1:28,0:5:10/10:0:0000:0:-1:[] 32:3:-1:28,0:5:10/10:0:0000:0:-1:[] 33:3:-1:0,25:5:10/10:0:0000:0:-1:[] 34:3:-1:0,25:5:10/10:0:0000:0:-1:[] 35:3:-1:31,25:5:10/10:0:0000:0:-1:[] 36:3:-1:31,25:5:10/10:0:0000:0:-1:[] 37:3:-1:0,25:5:7/10:0:0000:0:-1:[] 38:3:-1:0,25:5:10/10:0:0000:0:-1:[] 39:3:-1:31,25:5:10/10:0:0000:0:-1:[] 40:3:-1:31,25:5:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:0,25:5:10/10:0:0000:0:-1:[] 43:3:-1:0,25:5:10/10:0:0000:0:-1:[] 44:3:-1:0,25:5:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:31,26:5:10/10:0:0000:0:-1:[] 47:3:-1:31,33:5:10/10:0:0000:0:-1:[] 48:3:-1:31,33:5:10/10:0:0000:0:-1:[] 49:2:-1:16,30:0:73/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:29,23:0:15/30:0:0000:0:-1:[4] 53:1:-1:29,0:5:27/30:0:0000:0:-1:[] 54:1:-1:28,0:5:30/30:0:0000:0:-1:[] 55:1:-1:27,28:0:30/30:0:0000:0:-1:[] 56:1:-1:31,25:0:30/30:0:0000:0:-1:[]
+{from:[7,21],id:8,path:[[6,22],[5,23],[4,24],[5,25],[6,26],[7,27],[8,28],[9,29],[10,30],[11,30]],type:"move"}
+{from:[17,22],id:9,path:[[18,23],[19,24],[20,25],[21,26],[22,27],[23,28],[22,29],[21,29],[20,29],[19,30],[18,31],[17,32]],type:"move"}
+{from:[29,21],id:10,path:[[28,22],[27,23],[26,24],[25,25],[24,26],[23,27],[23,28],[22,29],[21,29],[20,30],[19,31],[18,32]],type:"move"}
+{from:[14,2],id:12,path:[[13,1],[12,2]],type:"move"}
+{captives:[4],from:[29,23],id:52,path:[[29,24],[30,25],[31,26]],type:"move"}
+{captives:[4],cell:[31,26],id:52,reason:"prof",type:"exit"}
+{from:[27,28],id:55,path:[[26,27]],type:"move"}
+{cell:[25,27],id:55,roll:{bonus:0,faces:[4],label:"capture",total:4},success:true,type:"capture",victim_id:1}
+{from:[31,25],id:56,path:[[30,24],[29,23],[28,24]],type:"move"}
+{cell:[27,25],id:56,roll:{bonus:0,faces:[5],label:"capture",total:5},success:false,type:"capture",victim_id:3}
+{from:[16,30],id:49,path:[[16,31]],type:"move"}
+{cell:[17,32],id:49,roll:{bonus:0,faces:[6],label:"plongeon",total:6},success:false,type:"plunge",victim_id:9}
+etat tour=9 bande=1 faits=16 profs=5 cuisinier=true chahut=126,35 | 1:0:0:26,27:2:32/38:0:1000:0:55:[] 2:0:0:22,30:0:103/113:0:1000:0:-1:[] 3:0:0:27,25:0:62/63:0:1000:0:-1:[] 4:0:0:31,26:5:59/63:12:0000:0:-1:[] 5:0:0:29,0:5:125/125:12:0000:0:-1:[] 6:0:0:9,35:0:24/44:0:0010:0:-1:[] 7:0:1:0,25:5:0/30:8:0010:0:-1:[] 8:0:1:11,30:0:80/90:2:0000:0:-1:[] 9:0:1:17,32:0:27/50:0:0010:0:-1:[] 10:0:1:18,32:0:12/50:0:0000:0:-1:[] 11:0:1:28,0:5:78/100:12:0010:0:-1:[] 12:0:1:12,2:0:32/35:10:0010:0:-1:[] 13:3:-1:0,25:5:10/10:0:0000:0:-1:[] 14:3:-1:0,25:5:10/10:0:0000:0:-1:[] 15:3:-1:0,25:5:10/10:0:0000:0:-1:[] 16:3:-1:31,25:5:10/10:0:0000:0:-1:[] 17:3:-1:31,25:5:10/10:0:0000:0:-1:[] 18:3:-1:31,25:5:10/10:0:0000:0:-1:[] 19:3:-1:0,25:5:10/10:0:0000:0:-1:[] 20:3:-1:0,25:5:10/10:0:0000:0:-1:[] 21:3:-1:0,25:5:10/10:0:0000:0:-1:[] 22:3:-1:31,25:5:10/10:0:0000:0:-1:[] 23:3:-1:31,25:5:10/10:0:0000:0:-1:[] 24:3:-1:31,25:5:10/10:0:0000:0:-1:[] 25:3:-1:3,0:5:10/10:0:0000:0:-1:[] 26:3:-1:3,0:5:10/10:0:0000:0:-1:[] 27:3:-1:29,0:5:10/10:0:0000:0:-1:[] 28:3:-1:28,0:5:10/10:0:0000:0:-1:[] 29:3:-1:3,0:5:10/10:0:0000:0:-1:[] 30:3:-1:3,0:5:10/10:0:0000:0:-1:[] 31:3:-1:28,0:5:10/10:0:0000:0:-1:[] 32:3:-1:28,0:5:10/10:0:0000:0:-1:[] 33:3:-1:0,25:5:10/10:0:0000:0:-1:[] 34:3:-1:0,25:5:10/10:0:0000:0:-1:[] 35:3:-1:31,25:5:10/10:0:0000:0:-1:[] 36:3:-1:31,25:5:10/10:0:0000:0:-1:[] 37:3:-1:0,25:5:7/10:0:0000:0:-1:[] 38:3:-1:0,25:5:10/10:0:0000:0:-1:[] 39:3:-1:31,25:5:10/10:0:0000:0:-1:[] 40:3:-1:31,25:5:10/10:0:0000:0:-1:[] 41:3:-1:0,25:5:10/10:0:0000:0:-1:[] 42:3:-1:0,25:5:10/10:0:0000:0:-1:[] 43:3:-1:0,25:5:10/10:0:0000:0:-1:[] 44:3:-1:0,25:5:10/10:0:0000:0:-1:[] 45:3:-1:31,26:5:10/10:0:0000:0:-1:[] 46:3:-1:31,26:5:10/10:0:0000:0:-1:[] 47:3:-1:31,33:5:10/10:0:0000:0:-1:[] 48:3:-1:31,33:5:10/10:0:0000:0:-1:[] 49:2:-1:16,31:0:73/90:0:1010:0:-1:[] 50:4:-1:16,33:0:0/0:0:0000:0:-1:[] 51:4:-1:15,30:0:0/0:0:0000:0:-1:[] 52:1:-1:31,26:5:15/30:0:0000:0:-1:[] 53:1:-1:29,0:5:27/30:0:0000:0:-1:[] 54:1:-1:28,0:5:30/30:0:0000:0:-1:[] 55:1:-1:26,27:0:30/30:0:0000:0:-1:[1] 56:1:-1:28,24:0:30/30:0:0000:0:-1:[]
+fin true gagnant=0 raison=sonnerie tour=9
