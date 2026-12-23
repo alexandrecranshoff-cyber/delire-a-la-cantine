@@ -29,7 +29,7 @@ namespace Cantine.Ui
 
         static Texture2D Make(Kind kind)
         {
-            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false) { alphaIsTransparency = true };
+            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false);
             var main = kind == Kind.Water ? WaterColor : kind == Kind.Blocked ? BlockedColor : AimColor;
             float step = 1f / Samples;
             for (int y = 0; y < Size; y++)
