@@ -190,6 +190,48 @@ namespace Cantine.View
             foreach (var sx in new[] { -1f, 1f }) b.Box(V(sx * 0.3f, 0.33f, 0), V(0.08f, 0.04f, 0.12f), Bd.Hex("2b2b33"));
         });
 
+        /// Poubelle de cantine : cuve verte, couvercle basculant, un papier qui dépasse. Origine au sol.
+        public static Mesh Bin() => Cached("poubelle", b =>
+        {
+            b.Cyl(Vector3.zero, 0.24f, 0.27f, 0.72f, Bd.Hex("3f8a4f"), 0.014f, 14);
+            b.Cyl(V(0, 0.72f, 0), 0.29f, 0.29f, 0.05f, Bd.Hex("2f6a3c"), 0.012f, 14);
+            b.Box(V(0, 0.82f, 0), V(0.3f, 0.12f, 0.12f), Bd.Hex("2f6a3c"), 0.01f);
+            b.Box(V(0.08f, 0.8f, 0.12f), V(0.14f, 0.16f, 0.03f), White, 0.008f);
+            b.Mound(V(-0.12f, 0.77f, -0.08f), 0.08f, 0.06f, Bd.Hex("e3c56a"), 0.006f);
+        });
+
+        /// Plante verte en pot, celle que personne n'arrose. Origine au sol.
+        public static Mesh Plant() => Cached("plante", b =>
+        {
+            b.Cyl(Vector3.zero, 0.2f, 0.26f, 0.42f, Bd.Hex("c9643a"), 0.014f, 12);
+            b.Cyl(V(0, 0.42f, 0), 0.27f, 0.27f, 0.04f, Bd.Hex("a8502c"), 0.01f, 12);
+            b.Mound(V(0, 0.44f, 0), 0.24f, 0.05f, Bd.Hex("5a3a22"));
+            var leaf = Bd.Hex("4f9a3a");
+            for (int i = 0; i < 7; i++)
+            {
+                float a = i * Mathf.PI * 2f / 7f, r = 0.16f + 0.05f * (i % 2);
+                b.Mound(V(Mathf.Cos(a) * r, 0.6f + 0.18f * (i % 3), Mathf.Sin(a) * r), 0.15f, 0.22f, i % 2 == 0 ? leaf : leaf.Lighten(0.15f), 0.008f, 8);
+            }
+            b.Mound(V(0, 0.95f, 0), 0.16f, 0.24f, leaf.Darken(0.1f), 0.008f, 8);
+        });
+
+        /// Restes tombés par terre : quignon de pain, gobelet renversé, fourchette, serviette en papier.
+        public static Mesh Debris(int variant) => Cached("debris" + variant, b =>
+        {
+            switch (variant % 4)
+            {
+                case 0: b.Mound(Vector3.zero, 0.09f, 0.06f, Bd.Hex("d9a45a"), 0.008f, 8); break;
+                case 1:
+                    b.origin = Matrix4x4.TRS(V(0, 0.05f, 0), Quaternion.Euler(0, 0, 90), Vector3.one);
+                    b.Cyl(V(0, -0.06f, 0), 0.045f, 0.055f, 0.12f, Bd.Hex("e8f4f8"), 0.006f, 10);
+                    b.origin = Matrix4x4.identity;
+                    b.Mound(V(0.12f, 0, 0.03f), 0.12f, 0.004f, Bd.Hex("bfe3f0"));
+                    break;
+                case 2: b.Box(V(0, 0.006f, 0), V(0.2f, 0.012f, 0.025f), Inox, 0.004f); b.Box(V(0.11f, 0.006f, 0), V(0.05f, 0.012f, 0.05f), Inox, 0.004f); break;
+                default: b.Box(V(0, 0.004f, 0), V(0.18f, 0.008f, 0.18f), White, 0.005f); break;
+            }
+        });
+
         public static Mesh TrayStack() => Cached("tray_stack", b =>
         {
             for (int i = 0; i < 5; i++) b.Box(V(0.01f * (i % 2), 0.025f + i * 0.05f, 0), V(0.8f, 0.04f, 0.54f), TrayColors[i % 3], 0.012f);

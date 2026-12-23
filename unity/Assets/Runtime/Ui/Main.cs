@@ -49,6 +49,18 @@ namespace Cantine.Ui
             else ShowMenu();
         }
 
+        // Mesure des performances (argument « fps ») : images par seconde moyennes et pire image, toutes les 5 s.
+        float fpsTime, fpsWorst; int fpsFrames;
+        void Update()
+        {
+            if (!Args.Contains("fps")) return;
+            float dt = Time.unscaledDeltaTime;
+            fpsTime += dt; fpsFrames++; fpsWorst = Mathf.Max(fpsWorst, dt);
+            if (fpsTime < 5f) return;
+            Debug.Log($"CANTINE images : {fpsFrames / fpsTime:F0} par seconde, pire image {fpsWorst * 1000f:F0} ms");
+            fpsTime = 0; fpsFrames = 0; fpsWorst = 0;
+        }
+
         void Swap(GameObject next)
         {
             if (current != null) Destroy(current);

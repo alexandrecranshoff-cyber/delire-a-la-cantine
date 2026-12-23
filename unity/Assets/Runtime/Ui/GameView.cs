@@ -1013,7 +1013,23 @@ namespace Cantine.Ui
                 yield return hud.ShowBanner("DRIIIING !", Bd.Yellow, "Fin du service", 1.2f);
             }
             Sound.Play(won ? "victoire" : "defaite");
+            StartCoroutine(EndReactions(winner));
             hud.ShowGameOver(title, color, intro, teams, rows, comment, year != null);
+        }
+
+        /// Fin de partie : les gagnants sautent de joie, les autres baissent la tête, en boucle sous le bilan.
+        IEnumerator EndReactions(int winner)
+        {
+            while (this != null)
+            {
+                foreach (var p in pawns.Values)
+                {
+                    if (!p.unit.IsOnBoard || p.unit.kind != Kind.Student) continue;
+                    if (winner >= 0 && p.unit.team == winner) { if (UnityEngine.Random.value < 0.6f) p.Cheer(1.2f); }
+                    else p.Sulk(2.2f);
+                }
+                yield return new WaitForSecondsRealtime(1.6f);
+            }
         }
 
         /// Fin d'un service de l'année : expérience de chaque élève de la bande, colles, mois suivant.
@@ -1326,6 +1342,7 @@ namespace Cantine.Ui
             switch (r.neutralReaction ?? NeutralReaction.None)
             {
                 case NeutralReaction.Rallied:
+                    vp.Cheer(1.4f);
                     fx.Bubble("Je suis avec vous !", vp.HeadPosition, "ovale", 1.3f);
                     hud.LogLine($"Un neutre rejoint la {Bd.TeamName(shooter.team).ToLowerInvariant()} !");
                     break;
@@ -1333,6 +1350,7 @@ namespace Cantine.Ui
                     fx.Bubble("Au secours !", vp.HeadPosition, "ovale", 1.0f);
                     break;
                 case NeutralReaction.Berserk:
+                    vp.Cheer(1.0f); vp.Hop(0.5f, 0.3f);
                     fx.Bubble("#@%&§!!", vp.HeadPosition, "cri", 1.4f, Bd.Red);
                     Sound.Play("rires", -6f, 1.3f);
                     hud.LogLine("[b]Un neutre devient BERSERK ![/b]");

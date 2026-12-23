@@ -36,7 +36,7 @@ public static class Build
         Setup.Run();
         Textures.ShrinkCharacters();
         Scene();
-        if (!Directory.Exists("Assets/WebGLTemplates/Cantine")) PlayerSettings.WebGL.template = "APPLICATION:Default";
+        PlayerSettings.WebGL.template = Directory.Exists("Assets/WebGLTemplates/Cantine") ? "PROJECT:Cantine" : "APPLICATION:Default";
         Player(BuildTarget.WebGL, "Builds/Web");
     }
 

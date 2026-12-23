@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #3b2f4a; }
+      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #3b2f4a; }
+      #chargement { position: fixed; inset: 0; background: #3b2f4a url('fond.jpg') center / cover no-repeat;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8vh;
+        font-family: "Comic Sans MS", "Chalkboard SE", cursive; color: #fff; transition: opacity .5s; }
+      #cadre { width: min(60vw, 640px); height: 34px; border: 5px solid #1d1d1d; border-radius: 14px; background: #f6f2e6;
+        box-shadow: 6px 6px 0 rgba(0,0,0,.35); overflow: hidden; }
+      #barre { width: 0%; height: 100%; background: #e23b30; transition: width .2s; }
+      #texte { margin-top: 12px; font-size: 26px; font-weight: bold; text-shadow: 2px 2px 0 #1d1d1d, -2px -2px 0 #1d1d1d, 2px -2px 0 #1d1d1d, -2px 2px 0 #1d1d1d; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="chargement"><div id="cadre"><div id="barre"></div></div><div id="texte">On met le couvert…</div></div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var barre = document.querySelector("#barre");
+      var ecran = document.querySelector("#chargement");
+      createUnityInstance(canvas, {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      }, function (p) { barre.style.width = Math.round(p * 100) + "%"; })
+      .then(function () { ecran.style.opacity = 0; setTimeout(function () { ecran.remove(); }, 600); canvas.focus(); })
+      .catch(function (message) { document.querySelector("#texte").textContent = "Le jeu n'a pas pu démarrer : " + message; });
+    </script>
+  </body>
+</html>

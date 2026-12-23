@@ -58,6 +58,7 @@ namespace Cantine.View
             BuildTables();
             BuildDoors();
             BuildFixtures();
+            BuildExtras();
             BuildFog();
             batch.Build("decor");
             FaceCamera(45f);
@@ -534,6 +535,33 @@ namespace Cantine.View
         }
 
         // --- Bacs, lavabos --------------------------------------------------------------
+
+        /// Détails ajoutés dans la version Unity : poubelles et plantes dans les coins de la salle, restes
+        /// tombés au pied des tables. Tirage à part, pour ne pas décaler le décor repris de la version Godot.
+        void BuildExtras()
+        {
+            var rng = new System.Random(board.width * 131 + board.height * 17 + 5);
+            float R(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+            var vc = Mats.VertexColor;
+            bool Blocked(Cell c) => !board.InBounds(c) || board.TerrainAt(c) == Terrain.Wall;
+            int corner = 0;
+            foreach (var c in board.CellsOf(Terrain.Floor))
+            {
+                if (NearKitchen(c)) continue;
+                int dx = Blocked(new Cell(c.x - 1, c.y)) ? -1 : Blocked(new Cell(c.x + 1, c.y)) ? 1 : 0;
+                int dy = Blocked(new Cell(c.x, c.y - 1)) ? -1 : Blocked(new Cell(c.x, c.y + 1)) ? 1 : 0;
+                if (dx == 0 || dy == 0) continue;
+                var mesh = corner % 2 == 0 ? Props.Plant() : Props.Bin();
+                MeshKit.Place(mesh, vc, transform, Grid.World(c.x + dx * 0.22f, c.y + dy * 0.22f), Quaternion.Euler(0, R(0, 360), 0), Vector3.one, true, corner % 2 == 0 ? "plante" : "poubelle");
+                corner++;
+            }
+            foreach (var c in board.CellsOf(Terrain.Floor))
+            {
+                if (NearKitchen(c) || !Board.Neighbors8(c).Any(n => board.IsTable(n)) || rng.NextDouble() > 0.1) continue;
+                var off = new Vector3(R(-0.35f, 0.35f), 0, R(-0.35f, 0.35f));
+                batch.Add(Props.Debris(rng.Next(4)), vc, transform, MeshKit.TRS(Grid.World(c) + off, Quaternion.Euler(0, R(0, 360), 0), Vector3.one), false);
+            }
+        }
 
         /// Points d'où monte la vapeur (bacs du plat du jour) : la vue y lance un effet.
         public readonly List<Vector3> steamPoints = new List<Vector3>();
