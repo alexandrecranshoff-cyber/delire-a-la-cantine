@@ -25,6 +25,7 @@ public static class Build
     public static void Windows()
     {
         Setup.Run();
+        Textures.ShrinkCharacters();
         Scene();
         Player(BuildTarget.StandaloneWindows64, "Builds/Windows/Cantine.exe");
     }
@@ -33,6 +34,7 @@ public static class Build
     public static void WebGL()
     {
         Setup.Run();
+        Textures.ShrinkCharacters();
         Scene();
         if (!Directory.Exists("Assets/WebGLTemplates/Cantine")) PlayerSettings.WebGL.template = "APPLICATION:Default";
         Player(BuildTarget.WebGL, "Builds/Web");

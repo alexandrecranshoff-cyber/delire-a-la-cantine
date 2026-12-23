@@ -142,6 +142,7 @@ namespace Cantine.Ui
             SetupCamera();
             foreach (var u in state.units.ToList()) AddPawn(u);
             SetupOverlay();
+            foreach (var p in boardView.steamPoints) fx.Steam(p);
 
             hud = Hud.Create(transform);
             hud.autoPass = hudAuto;
@@ -165,6 +166,7 @@ namespace Cantine.Ui
             Sound.Music("musique_partie");
             Sound.Ambience(true);
             RefreshAll();
+            Debug.Log("CANTINE pions : " + string.Join(", ", state.units.GroupBy(u => u.kind).Select(g => $"{g.Key} {g.Count()} (sur le plateau {g.Count(u => u.IsOnBoard)}, visibles {g.Count(u => pawns[u.id].shown)})")));
             StartCoroutine(Intro());
         }
 
@@ -179,6 +181,7 @@ namespace Cantine.Ui
             int w = state.board.width, h = state.board.height;
             rig = CameraRig.Create(Grid.World(w / 2f + 1.5f, h / 2f + 1.5f));
             rig.transform.SetParent(transform, false);
+            Stage.Look(rig.cam);
             rig.boardMin = new Vector2(-2f, -(h + 2f));
             rig.boardMax = new Vector2(w + 2f, 2f);
             rig.onAngle = a =>
@@ -233,6 +236,32 @@ namespace Cantine.Ui
                 }
             }
             if (Main.Args.Contains("auto")) StartCoroutine(Autoplay());
+            if (Main.Args.Contains("gestes")) StartCoroutine(GestureDemo());
+        }
+
+        /// Contrôle visuel des gestes : chaque élève enchaîne joie, recul et dépit, avec éclaboussures.
+        IEnumerator GestureDemo()
+        {
+            var list = pawns.Values.Where(p => p.unit.kind == Kind.Student && p.unit.IsOnBoard).ToList();
+            for (int round = 0; ; round++)
+            {
+                int k = 0;
+                foreach (var p in list)
+                {
+                    switch ((k + round) % 3)
+                    {
+                        case 0: p.Cheer(); break;
+                        case 1:
+                            var from = p.transform.position + new Vector3(3, 0, 2);
+                            p.HitFlash(); p.Stagger(from); fx.Splash(p.BodyPosition, PawnView.StainColor("tache_verte", Color.white), p.BodyPosition - from, 18);
+                            fx.Stars(p.transform, p.Height + 0.25f);
+                            break;
+                        default: p.Sulk(); break;
+                    }
+                    k++;
+                }
+                yield return Hud.Wait(2.2f);
+            }
         }
 
         /// Démonstration et essais : l'ordinateur joue aussi la bande du joueur, en passant par l'interface.
@@ -1159,10 +1188,13 @@ namespace Cantine.Ui
             foreach (var cid in captives)
                 if (pawns.TryGetValue(cid, out var cp)) { cp.gameObject.SetActive(true); StartCoroutine(FollowPath(cp, path)); }
             var prev = e.from.Value;
+            int step = 0;
             foreach (var p in path)
             {
                 pawn.SetFacing(new Vector2(p.x - prev.x, p.y - prev.y));
                 yield return Tween(pawn.transform, Grid.World(p, height), StepTime);
+                // Un petit nuage de poussière de temps en temps sous les semelles.
+                if (++step % 3 == 0 && height == 0f) fx.Puff(pawn.transform.position, 0.32f);
                 prev = p;
             }
             pawn.Walk(false);
@@ -1253,6 +1285,12 @@ namespace Cantine.Ui
             Sound.Play("splat_sol");
             if (!state.board.IsTable(landing)) fx.FloorStain(info.stain, Grid.World(landing), info.color);
             rig.shake = victim != null ? 0.12f : 0.05f;
+            var splashCol = PawnView.StainColor(info.stain, info.color);
+            float splashFloor = state.board.IsTable(landing) ? BoardView.TableHeight + 0.02f : 0.02f;
+            fx.Splash(dest, splashCol, dest - from, victim != null ? (r.damage >= 10 ? 24 : 16) : 10, splashFloor);
+            // Le lanceur réagit : bras en l'air si la cible est touchée, dépit sinon.
+            if (r.hit && victim != null && victim.team != shooter.team) pawn.Cheer();
+            else if (!r.hit) pawn.Sulk();
 
             if (victim == null)
             {
@@ -1264,6 +1302,8 @@ namespace Cantine.Ui
             }
             var vp = pawns[victim.id];
             vp.HitFlash();
+            vp.Stagger(from);
+            if (r.damage >= 10 || r.saturated) fx.Stars(vp.transform, vp.Height + 0.25f, 1.8f);
             vp.AddStain(info.stain, info.color, from);
             var dmg = r.damageRoll;
             string prefix = r.hit ? "Dégâts" : "Retombée sur " + Who(victim);
@@ -1278,6 +1318,10 @@ namespace Cantine.Ui
                 fx.Bubble("BEURK !", vp.HeadPosition, "cri", 1.2f, Bd.Hex("3d8a1e"));
                 hud.dice.AddText(Who(victim) + " est saturé et file vers la sortie !", 22, Bd.Red);
                 hud.LogLine($"[b]{Who(victim)} est saturé ![/b]");
+                // Toute la bande du lanceur fête ça.
+                foreach (var mate in pawns.Values)
+                    if (mate.unit != shooter && mate.unit.team == shooter.team && mate.unit.kind == Kind.Student && mate.unit.IsOnBoard && mate.shown
+                        && Board.Distance(mate.unit.pos, shooter.pos) <= 8) mate.Cheer(1.1f);
             }
             switch (r.neutralReaction ?? NeutralReaction.None)
             {
@@ -1364,6 +1408,7 @@ namespace Cantine.Ui
             yield return Focus(teacher.transform.position);
             teacher.SetFacing(new Vector2(e.cell.Value.x - teacher.unit.pos.x, e.cell.Value.y - teacher.unit.pos.y));
             teacher.Hop(0.25f);
+            teacher.Point(victim.HeadPosition, 1.4f);
             Sound.Play("sifflet", -6f, 1.15f);
             hud.dice.Clear();
             hud.dice.AddText($"Un prof tente d'attraper {Who(victim.unit)} (1 à {state.data.RollThreshold("capture_max")} : pris).", 22);

@@ -208,5 +208,164 @@ namespace Cantine.View
             }
             Destroy(s);
         }
-    }
+    
+        // --- Éclaboussures et étoiles ---------------------------------------------------------
+
+        static Texture2D blobTex, starTex;
+        readonly List<GameObject> drops = new List<GameObject>();
+        const int MaxDrops = 160;
+
+        /// Goutte de BD : disque plein, cerné d'un trait d'encre, avec un reflet.
+        static Texture2D Blob()
+        {
+            if (blobTex != null) return blobTex;
+            const int n = 64;
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, name = "goutte" };
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01((1f - r) * n * 0.5f);
+                    float ink = Mathf.Clamp01((r - 0.84f) * n * 0.5f) * 0.85f;
+                    float shine = Mathf.Clamp01(1f - Vector2.Distance(new Vector2(dx, dy), new Vector2(-0.3f, 0.32f)) / 0.22f);
+                    var c = Color.Lerp(Color.white, new Color(0.12f, 0.1f, 0.14f), ink);
+                    c = Color.Lerp(c, new Color(2f, 2f, 2f), shine * 0.8f * (1f - ink));
+                    c.a = a;
+                    t.SetPixel(x, y, c);
+                }
+            t.Apply(true);
+            return blobTex = t;
+        }
+
+        /// Étoile jaune cernée d'encre (personnage sonné).
+        static Texture2D Star()
+        {
+            if (starTex != null) return starTex;
+            const int n = 64;
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, name = "etoile" };
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy), a = Mathf.Atan2(dy, dx) + Mathf.PI / 2f;
+                    float edge = 0.55f + 0.4f * Mathf.Pow(Mathf.Abs(Mathf.Cos(a * 2.5f)), 3f);
+                    float inside = Mathf.Clamp01((edge - r) * n * 0.5f);
+                    float ink = Mathf.Clamp01((r - (edge - 0.16f)) * n * 0.5f);
+                    var c = Color.Lerp(Bd.Yellow, new Color(0.12f, 0.1f, 0.14f), ink);
+                    c.a = inside;
+                    t.SetPixel(x, y, c);
+                }
+            t.Apply(true);
+            return starTex = t;
+        }
+
+        GameObject BlobSprite(Texture2D tex, float size, Color col, int queue = 3105)
+        {
+            var holder = new GameObject("goutte");
+            holder.transform.SetParent(transform, false);
+            holder.AddComponent<Billboard>().roll = Random.value * 360f;
+            var q = MeshKit.Place(MeshKit.QuadXY, new Material(Mats.Sprite(tex)), holder.transform, Vector3.zero, Quaternion.identity, new Vector3(size, size, 1), false, "dessin");
+            var m = q.GetComponent<Renderer>().sharedMaterial;
+            m.SetColor("_BaseColor", col);
+            m.SetFloat("_ZTest", 8); // toujours devant : une goutte cachée par le corps ne se voit pas
+            m.renderQueue = queue;
+            return holder;
+        }
+
+        /// Gerbe de nourriture au point d'impact : les gouttes partent à l'opposé du lanceur, retombent
+        /// et laissent de petites taches au sol (ou sur la table).
+        public void Splash(Vector3 at, Color col, Vector3 away, int count = 14, float floorY = 0.02f)
+        {
+            away.y = 0;
+            away = away.sqrMagnitude > 0.001f ? away.normalized : Vector3.zero;
+            for (int i = 0; i < count; i++) StartCoroutine(DropRun(at, col, away, floorY));
+        }
+
+        IEnumerator DropRun(Vector3 at, Color col, Vector3 away, float floorY)
+        {
+            float size = Random.Range(0.06f, 0.15f);
+            var shade = Color.Lerp(col, col * 0.8f, Random.value); shade.a = 1f;
+            var d = BlobSprite(Blob(), size, shade);
+            var side = new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f));
+            var v = away * Random.Range(0.7f, 2.0f) + side * 0.9f + Vector3.up * Random.Range(1.6f, 3.4f);
+            var p = at;
+            float life = 0f;
+            while (life < 2f)
+            {
+                v += Vector3.down * 11f * Time.deltaTime;
+                p += v * Time.deltaTime;
+                life += Time.deltaTime;
+                d.transform.position = p;
+                float stretch = Mathf.Clamp(v.magnitude * 0.08f, 1f, 1.6f);
+                d.transform.localScale = new Vector3(1f / Mathf.Sqrt(stretch), stretch, 1f);
+                if (p.y <= floorY && v.y < 0) break;
+                yield return null;
+            }
+            Destroy(d);
+            if (p.y > floorY + 0.3f) yield break;
+            // Petite tache aplatie là où la goutte retombe.
+            var flat = MeshKit.Place(MeshKit.QuadXY, new Material(Mats.Sprite(Blob())), transform, new Vector3(p.x, floorY + 0.006f + drops.Count * 0.00002f, p.z),
+                Quaternion.Euler(90, Random.value * 360f, 0), new Vector3(size * 1.5f, size * Random.Range(1.1f, 1.6f), 1), false, "goutte au sol");
+            var fm = flat.GetComponent<Renderer>().sharedMaterial;
+            var fc = shade; fc.a = 0.92f;
+            fm.SetColor("_BaseColor", fc);
+            fm.renderQueue = 3001;
+            drops.Add(flat);
+            if (drops.Count > MaxDrops) { Destroy(drops[0]); drops.RemoveAt(0); }
+        }
+
+        /// Étoiles qui tournent autour de la tête d'un personnage sonné.
+        public void Stars(Transform follow, float height, float time = 1.6f) => StartCoroutine(StarsRun(follow, height, time));
+
+        IEnumerator StarsRun(Transform follow, float height, float time)
+        {
+            const int n = 3;
+            var stars = new GameObject[n];
+            for (int i = 0; i < n; i++) stars[i] = BlobSprite(Star(), 0.26f, Color.white, 3120);
+            for (float t = 0; t < time && follow != null; t += Time.deltaTime)
+            {
+                float fade = Mathf.Clamp01((time - t) / 0.3f) * Mathf.Clamp01(t / 0.15f);
+                for (int i = 0; i < n; i++)
+                {
+                    float a = t * 6f + i * Mathf.PI * 2f / n;
+                    stars[i].transform.position = follow.position + new Vector3(Mathf.Cos(a) * 0.42f, height + 0.15f + Mathf.Sin(a * 2f) * 0.05f, Mathf.Sin(a) * 0.42f);
+                    stars[i].transform.localScale = Vector3.one * fade;
+                    stars[i].GetComponent<Billboard>().roll = t * 200f + i * 40f;
+                }
+                yield return null;
+            }
+            foreach (var s in stars) Destroy(s);
+        }
+
+        /// Vapeur au-dessus des marmites : de petits nuages qui montent et se dissipent, sans fin.
+        public void Steam(Vector3 at) => StartCoroutine(SteamRun(at));
+
+        IEnumerator SteamRun(Vector3 at)
+        {
+            yield return new WaitForSeconds(Random.value * 2f);
+            while (true)
+            {
+                StartCoroutine(SteamPuff(at + new Vector3(Random.Range(-0.15f, 0.15f), 0, Random.Range(-0.15f, 0.15f))));
+                yield return new WaitForSeconds(Random.Range(0.5f, 0.9f));
+            }
+        }
+
+        IEnumerator SteamPuff(Vector3 at)
+        {
+            var s = Sprite("Fx", "nuage", 0.45f, false, 3040);
+            var m = MatOf(s);
+            var drift = new Vector3(Random.Range(-0.2f, 0.2f), 0, Random.Range(-0.2f, 0.2f));
+            const float life = 2.6f;
+            for (float t = 0; t < life; t += Time.deltaTime)
+            {
+                float k = t / life;
+                s.transform.position = at + Vector3.up * (k * 1.4f) + drift * k;
+                s.transform.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.5f, k);
+                m.SetColor("_BaseColor", new Color(1, 1, 1, 0.45f * Mathf.Sin(k * Mathf.PI)));
+                yield return null;
+            }
+            Destroy(s);
+        }
+}
 }

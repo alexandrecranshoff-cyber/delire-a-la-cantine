@@ -31,6 +31,7 @@ public static class Setup
         PlayerSettings.WebGL.template = "PROJECT:Cantine";
         PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, ManagedStrippingLevel.Medium);
         PlayerSettings.insecureHttpOption = InsecureHttpOption.NotAllowed;
+        PlayerSettings.SplashScreen.show = false; // le jeu ouvre directement sur son écran titre
 
         var rd = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(RendPath);
         if (rd == null)

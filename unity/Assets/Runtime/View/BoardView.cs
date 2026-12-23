@@ -325,6 +325,17 @@ namespace Cantine.View
             return true;
         }
 
+        static Material sunMat;
+
+        /// Tache de soleil tiède au sol, devant une fenêtre, légèrement de biais.
+        void SunPatch(string side, int xCell, float along)
+        {
+            sunMat ??= Mats.Transparent(Color.white, Mats.Radial(new Color(1f, 0.93f, 0.7f, 0.26f), new Color(1f, 0.9f, 0.65f, 0f), 0.55f, new Color(1f, 0.92f, 0.68f, 0.2f), 64));
+            var inward = G(Inward(side));
+            var pos = Grid.World(xCell, along, 0.016f) + inward * 2.1f + new Vector3(0, 0, -0.5f);
+            MeshKit.Place(MeshKit.PlaneXZ, sunMat, transform, pos, Quaternion.Euler(0, 18f, 0), new Vector3(Mathf.Abs(inward.x) > 0.5f ? 2.8f : 1.6f, 1, Mathf.Abs(inward.x) > 0.5f ? 1.7f : 2.8f), false, "soleil");
+        }
+
         void BuildWallDecor()
         {
             int w = board.width, h = board.height;
@@ -361,6 +372,7 @@ namespace Cantine.View
                 foreach (var z in new[] { 3.5f, 8.5f, 17.5f, 21f })
                     if (z < split - 2 && WallSprite(side, "fenetre", z, 1.62f, 1.5f))
                     {
+                        SunPatch(side, xCell, z);
                         if (windows % 2 == 1) WallSprite(side, "radiateur", z, 0.45f, 0.62f, 0.06f);
                         windows++;
                     }
@@ -523,6 +535,9 @@ namespace Cantine.View
 
         // --- Bacs, lavabos --------------------------------------------------------------
 
+        /// Points d'où monte la vapeur (bacs du plat du jour) : la vue y lance un effet.
+        public readonly List<Vector3> steamPoints = new List<Vector3>();
+
         void BuildFixtures()
         {
             var vc = Mats.VertexColor;
@@ -554,7 +569,10 @@ namespace Cantine.View
                 if (kv.Key == "bac_vaisselle")
                     for (int i = 0; i < 3; i++) MeshKit.Place(Props.Plates(), vc, transform, mw + G(-0.5f + i * 0.5f, 0.98f, 0.05f * (i % 2)), Quaternion.identity, Vector3.one);
                 else
+                {
                     MeshKit.Place(Props.TubFood(col, Range), vc, transform, mw + new Vector3(0, 0.98f, 0), Quaternion.identity, Vector3.one);
+                    steamPoints.Add(mw + new Vector3(0, 1.05f, 0)); // le plat du jour fume
+                }
                 Text3D.Create(transform, names.TryGetValue(kv.Key, out var nm) ? nm : kv.Key, mw + new Vector3(0, 1.6f, 0), Color.white, 0.34f);
             }
         }

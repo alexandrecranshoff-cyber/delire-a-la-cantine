@@ -130,6 +130,9 @@ namespace Cantine.Ui
             Tip(menu, "Quitter la partie (deux clics)");
             row.Add(menu);
             row.Add(Spacer(10));
+            // Seul le résumé des scores se tasse : le reste de la barre garde sa taille, sur une ligne.
+            foreach (var child in row.Children())
+                if (child != scoreLabel) { child.style.flexShrink = 0; child.style.whiteSpace = WhiteSpace.NoWrap; }
         }
 
         static VisualElement Spacer(float w) { var e = new VisualElement { pickingMode = PickingMode.Ignore }; e.style.width = w; e.style.flexShrink = 0; return e; }
@@ -213,13 +216,14 @@ namespace Cantine.Ui
             right.style.width = 430; right.style.flexShrink = 0;
             bottom.Add(right);
             var logPanel = Ui.Paper(8);
-            logPanel.style.flexGrow = 1;
+            logPanel.style.flexGrow = 1; logPanel.style.flexBasis = 0; logPanel.style.minHeight = 0;
+            logPanel.style.overflow = Overflow.Hidden; // le journal défile dans son cadre sans le déborder
             logPanel.pickingMode = PickingMode.Position;
             right.Add(logPanel);
             log = new ScrollView(ScrollViewMode.Vertical) { pickingMode = PickingMode.Ignore };
             log.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             log.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            log.style.flexGrow = 1;
+            log.style.flexGrow = 1; log.style.minHeight = 0;
             logPanel.Add(log);
             var buttons = Ui.Row();
             buttons.style.marginTop = 8;
@@ -545,6 +549,7 @@ namespace Cantine.Ui
         {
             var l = Ui.Label(text.Replace("[b]", "<b>").Replace("[/b]", "</b>"), 18);
             l.enableRichText = true;
+            l.style.flexShrink = 0; // sinon les lignes repliées se chevauchent
             log.Add(l);
             while (log.contentContainer.childCount > 80) log.contentContainer.RemoveAt(0);
             log.schedule.Execute(() => log.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(20);

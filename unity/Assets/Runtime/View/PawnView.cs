@@ -18,6 +18,13 @@ namespace Cantine.View
             ["tache_creme"] = Bd.Hex("f6e6b4"), ["tache_marron"] = Bd.Hex("8a4f22"), ["tache_verte"] = Bd.Hex("86ad3c"), ["tache_orange"] = Bd.Hex("ef6a12"),
         };
 
+        /// Couleur d'une tache de nourriture (famille d'image et teinte du projectile).
+        public static Color StainColor(string kind, Color tint)
+        {
+            var b = StainColors.TryGetValue(kind, out var sc) ? sc : Bd.Hex("f6e6b4");
+            return new Color(b.r * tint.r, b.g * tint.g, b.b * tint.b, 1f);
+        }
+
         public Unit unit;
         public Vector2 facing = new Vector2(0, 1);  // direction regardée, sur le plateau (x, y)
         public bool shown = true;                   // visible pour le joueur (brouillard)
@@ -60,6 +67,7 @@ namespace Cantine.View
             if (u.kind == Kind.Cart) SetupCart();
             else SetupModel(look.image);
             SetupRing();
+            SetupDisc();
             SetupGauge();
             Refresh();
         }
@@ -79,6 +87,7 @@ namespace Cantine.View
             var rest = new List<Vector3>(); mesh.GetUVs(2, rest);
             var restN = new List<Vector3>(); mesh.GetUVs(3, restN);
             stainPoints = rest.ToArray(); stainNormals = restN.ToArray();
+            FindBones(model.transform);
             RestPose();
         }
 
@@ -123,6 +132,39 @@ namespace Cantine.View
             ring.gameObject.SetActive(false);
         }
 
+        // Pastille au sol : couleur de la bande pour les élèves, gris clair pour les neutres. On repère ainsi
+        // chacun d'un coup d'œil, même au milieu de la foule.
+        static Texture2D discTex;
+        Transform disc;
+        Material discMat;
+
+        static Texture2D DiscTexture()
+        {
+            if (discTex != null) return discTex;
+            const int n = 64;
+            discTex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, name = "pastille" };
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01((1f - r) * n * 0.5f);
+                    float ink = Mathf.Clamp01((r - 0.8f) * n * 0.5f);
+                    var c = Color.Lerp(new Color(1, 1, 1, 0.55f), new Color(0.12f, 0.1f, 0.14f, 0.9f), ink);
+                    c.a *= a;
+                    discTex.SetPixel(x, y, c);
+                }
+            discTex.Apply(true);
+            return discTex;
+        }
+
+        void SetupDisc()
+        {
+            if (unit.kind == Kind.Cart) return;
+            discMat = new Material(Mats.Sprite(DiscTexture(), false)) { renderQueue = 2990 };
+            disc = MeshKit.Place(MeshKit.QuadXY, discMat, transform, new Vector3(0, 0.022f, 0), Quaternion.Euler(90, 0, 0), new Vector3(0.95f, 0.95f, 1), false, "pastille").transform;
+        }
+
         void SetupGauge()
         {
             gaugeBackMat = OnTop(Bd.Ink, 3990);
@@ -149,6 +191,12 @@ namespace Cantine.View
             else if (unit.kind == Kind.Cook) teamCol = Color.white;
             ink = isTeam ? teamCol.Darken(0.15f) : Bd.Ink;
             if (gaugeBackMat != null) gaugeBackMat.color = isTeam ? teamCol.Darken(0.25f) : Bd.Ink;
+            if (discMat != null)
+            {
+                bool neutral = unit.kind == Kind.Neutral && !unit.rallied;
+                discMat.SetColor("_BaseColor", neutral ? Bd.Hex("d9d4e2") : teamCol.Lighten(0.1f));
+                disc.localScale = neutral ? new Vector3(0.7f, 0.7f, 1) : new Vector3(0.95f, 0.95f, 1);
+            }
             if (cartRenderer != null) cartRenderer.material.SetColor("_BaseColor", shown ? Color.white : new Color(0.5f, 0.5f, 0.58f));
             if (mat != null)
             {
@@ -284,6 +332,7 @@ namespace Cantine.View
         public void Walk(bool on)
         {
             action++;
+            walking = on;
             if (on) Play("Walk", 1.9f, 0.1f);
             else if (selected) Play("Idle", 1f, 0.15f);
             else { Play("Idle", 0.55f + (unit.id * 0.13f) % 0.3f, 0.2f); }
@@ -350,6 +399,143 @@ namespace Cantine.View
                 yield return null;
             }
             lift.localPosition = Vector3.zero;
+        }
+
+        // --- Gestes ajoutés par-dessus l'animation -------------------------------------------
+        // Les clips du jeu sont peu nombreux (repos, marche, lancer, touché) : joie, dépit, recul, repas des
+        // neutres et regard se calculent ici, après l'animateur, en orientant les os dans le monde. Les directions
+        // visées sont exprimées dans le repère du pion, si bien que les axes propres à chaque squelette n'importent pas.
+
+        Transform hips, spine, neck, head, armL, foreL, handL, armR, foreR, handR;
+        float cheerT, sulkT, staggerT, pointT;
+        Vector3 staggerDir, pointAt;
+        float eatPhase, lookPhase;
+        bool walking;
+
+        void FindBones(Transform root)
+        {
+            var all = new Dictionary<string, Transform>();
+            foreach (var t in root.GetComponentsInChildren<Transform>(true)) all[t.name] = t;
+            Transform B(string n) => all.TryGetValue(n, out var t) ? t : null;
+            hips = B("Hips"); spine = B("Spine02"); neck = B("neck"); head = B("Head");
+            armL = B("LeftArm"); foreL = B("LeftForeArm"); handL = B("LeftHand");
+            armR = B("RightArm"); foreR = B("RightForeArm"); handR = B("RightHand");
+            eatPhase = (unit.id * 1.618f) % 1f * 7f;
+            lookPhase = unit.id * 2.3f;
+        }
+
+        /// Les bras en l'air : touché réussi, adversaire saturé.
+        public void Cheer(float time = 1.3f) { cheerT = lastCheer = time; sulkT = 0; Hop(0.3f, 0.25f); }
+        /// Épaules basses et tête baissée : tir raté.
+        public void Sulk(float time = 1.4f) { sulkT = lastSulk = time; cheerT = 0; }
+        /// Le corps part en arrière, à l'opposé du projectile.
+        public void Stagger(Vector3 from, float time = 0.6f)
+        {
+            var d = transform.position - from; d.y = 0;
+            staggerDir = d.sqrMagnitude > 0.001f ? d.normalized : -body.forward;
+            staggerT = lastStagger = time;
+        }
+        /// Bras tendu vers un point (le prof qui désigne un élève).
+        public void Point(Vector3 at, float time = 1.2f) { pointAt = at; pointT = lastPoint = time; }
+
+        static float Envelope(float left, float total, float fadeIn = 0.15f, float fadeOut = 0.3f)
+        {
+            float t = total - left;
+            return Mathf.Clamp01(t / fadeIn) * Mathf.Clamp01(left / fadeOut);
+        }
+
+        /// Tourne l'os pour que son enfant aille vers `dir` (monde), avec un poids.
+        static void Aim(Transform bone, Transform child, Vector3 dir, float w)
+        {
+            if (bone == null || child == null || w <= 0.001f) return;
+            var cur = child.position - bone.position;
+            if (cur.sqrMagnitude < 1e-6f) return;
+            var q = Quaternion.FromToRotation(cur.normalized, dir.normalized);
+            bone.rotation = Quaternion.Slerp(Quaternion.identity, q, w) * bone.rotation;
+        }
+
+        /// Penche un os vers une direction horizontale (le haut du corps part vers `toward`).
+        static void Lean(Transform bone, Vector3 toward, float degrees)
+        {
+            if (bone == null || Mathf.Abs(degrees) < 0.01f) return;
+            var axis = Vector3.Cross(Vector3.up, toward);
+            if (axis.sqrMagnitude < 1e-6f) return;
+            bone.rotation = Quaternion.AngleAxis(degrees, axis.normalized) * bone.rotation;
+        }
+
+        float lastCheer = 1.3f, lastSulk = 1.4f, lastStagger = 0.6f, lastPoint = 1.2f;
+
+        void LateUpdate()
+        {
+            if (!isModel || hips == null) return;
+            float dt = Time.deltaTime;
+            var fwd = body.forward; var right = body.right; var up = Vector3.up;
+            if (cheerT > 0)
+            {
+                float w = Envelope(cheerT, lastCheer);
+                float wave = Mathf.Sin(Time.time * 14f) * 0.12f;
+                Aim(armL, foreL, up * 1.0f - right * (0.35f + wave) + fwd * 0.1f, w);
+                Aim(foreL, handL, up - right * 0.15f, w);
+                Aim(armR, foreR, up * 1.0f + right * (0.35f - wave) + fwd * 0.1f, w);
+                Aim(foreR, handR, up + right * 0.15f, w);
+                Lean(spine, -fwd, 8f * w);
+                cheerT -= dt;
+            }
+            if (sulkT > 0 || unit.status == Status.Saturated || unit.status == Status.Fleeing)
+            {
+                float w = 1f;
+                if (sulkT > 0) { w = Envelope(sulkT, lastSulk, 0.2f, 0.4f); sulkT -= dt; }
+                else w = 0.8f;
+                Lean(spine, fwd, 12f * w);
+                Lean(head, fwd, 26f * w);
+                Aim(armL, foreL, -up - right * 0.05f, 0.5f * w);
+                Aim(armR, foreR, -up + right * 0.05f, 0.5f * w);
+            }
+            if (staggerT > 0)
+            {
+                float k = 1f - staggerT / lastStagger;
+                float w = Mathf.Sin(Mathf.Clamp01(k) * Mathf.PI) * (1f - k * 0.3f);
+                Lean(spine, staggerDir, 24f * w);
+                Lean(head, staggerDir, 16f * w);
+                Aim(armL, foreL, staggerDir * 0.6f + up * 0.5f - right * 0.6f, 0.6f * w);
+                Aim(armR, foreR, staggerDir * 0.6f + up * 0.5f + right * 0.6f, 0.6f * w);
+                staggerT -= dt;
+            }
+            if (pointT > 0)
+            {
+                float w = Envelope(pointT, lastPoint);
+                var d = pointAt - armR.position; d.y = Mathf.Max(d.y, 0.1f);
+                Aim(armR, foreR, d, w);
+                Aim(foreR, handR, d, w);
+                pointT -= dt;
+            }
+            bool idle = !walking && cheerT <= 0 && staggerT <= 0 && sulkT <= 0 && pointT <= 0;
+            if (idle && unit.kind == Kind.Neutral && unit.status == Status.Active && !unit.rallied)
+            {
+                // Les neutres mangent : une bouchée de temps en temps, et ils mâchent en regardant autour d'eux.
+                eatPhase += dt;
+                float cycle = 6.5f, t = eatPhase % cycle;
+                if (t < 1.6f && head != null)
+                {
+                    float w = Mathf.Sin(t / 1.6f * Mathf.PI);
+                    var mouth = head.position + fwd * 0.12f - up * 0.05f;
+                    Aim(armR, foreR, -up * 0.7f + fwd * 0.5f + right * 0.15f, 0.8f * w);
+                    Aim(foreR, handR, mouth - foreR.position, w);
+                    Lean(head, fwd, 6f * w);
+                }
+                else if (head != null)
+                {
+                    float chew = Mathf.Max(0, Mathf.Sin(eatPhase * 9f)) * 3f * Mathf.Clamp01((t - 1.6f) / 0.3f) * Mathf.Clamp01((3.2f - t) / 0.3f);
+                    Lean(head, fwd, chew);
+                }
+            }
+            if (idle && head != null && unit.status == Status.Active)
+            {
+                // Le regard se promène, doucement.
+                lookPhase += dt;
+                float yaw = (Mathf.Sin(lookPhase * 0.43f) + 0.5f * Mathf.Sin(lookPhase * 1.07f + 1f)) * 18f;
+                head.rotation = Quaternion.AngleAxis(yaw, up) * head.rotation;
+            }
         }
 
         // --- Taches ------------------------------------------------------------------------
