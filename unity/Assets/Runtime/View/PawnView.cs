@@ -562,16 +562,11 @@ namespace Cantine.View
         {
             bool want = canSit && sitDrop > 0 && !walking && unit.kind == Kind.Neutral && unit.status == Status.Active && !unit.rallied && unit.IsOnBoard;
             sit = Mathf.MoveTowards(sit, want ? 1f : 0f, dt * 3f);
-            if (stool == null && canSit && sitDrop > 0)
+            if (stool == null && canSit && sitDrop > 0 && transform.parent != null)
             {
-                stool = MeshKit.Place(Props.Stool(), Mats.VertexColor, lift, Vector3.zero, Quaternion.identity, Vector3.one, true, "tabouret").transform;
-            }
-            if (stool != null)
-            {
-                stool.gameObject.SetActive(sit > 0.01f);
-                stool.localScale = new Vector3(1f, stoolHeight * Mathf.SmoothStep(0, 1, sit), 1f);
-                stool.position = new Vector3(hips.position.x, transform.position.y, hips.position.z) - fwd * 0.06f;
-                stool.rotation = Quaternion.LookRotation(fwd, Vector3.up);
+                // La chaise reste à sa place quand l'élève se lève : elle appartient à la salle, pas au pion.
+                stool = MeshKit.Place(Props.Stool(), Mats.VertexColor, transform.parent, transform.position - fwd * 0.16f,
+                    Quaternion.LookRotation(fwd, Vector3.up), new Vector3(1f, stoolHeight, 1f), true, "chaise").transform;
             }
             float s = Mathf.SmoothStep(0, 1, sit);
             body.localPosition = new Vector3(0, -sitDrop * s, 0) - body.localRotation * Vector3.forward * (0.12f * s);
