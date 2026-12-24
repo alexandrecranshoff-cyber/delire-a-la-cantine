@@ -73,6 +73,37 @@ public static class Capture
         Debug.Log("CANTINE captures faites dans " + OutDir);
     }
 
+    /// Le repos de chaque personnage à 10 instants de sa boucle : -executeMethod Capture.IdleStrip.
+    public static void IdleStrip()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var light = new GameObject("Soleil").AddComponent<Light>();
+        light.type = LightType.Directional; light.intensity = 1.2f; light.transform.rotation = Quaternion.Euler(50, -30, 0);
+        var cam = new GameObject("Camera").AddComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(.93f, .9f, .82f); cam.fieldOfView = 30;
+        foreach (var name in new[] { "zieugloque", "neutre_timide", "bigleux" })
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Characters/" + name + ".prefab");
+            if (prefab == null) continue;
+            var made = new System.Collections.Generic.List<GameObject>(); var graphs = new System.Collections.Generic.List<PlayableGraph>();
+            AnimationClip clip = null;
+            for (int i = 0; i < 10; i++)
+            {
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                go.transform.position = new Vector3((i - 4.5f) * 1.0f, 0, 0); go.transform.rotation = Quaternion.Euler(0, 200, 0);
+                var anim = go.GetComponentInChildren<Animator>();
+                clip = ((UnityEditor.Animations.AnimatorController)anim.runtimeAnimatorController).layers[0].stateMachine.states.First(s => s.state.name == "Idle").state.motion as AnimationClip;
+                var graph = PlayableGraph.Create(); var output = UnityEngine.Animations.AnimationPlayableOutput.Create(graph, "a", anim);
+                var play = UnityEngine.Animations.AnimationClipPlayable.Create(graph, clip); output.SetSourcePlayable(play);
+                play.SetTime(clip.length * i / 10f); graph.Evaluate(); graphs.Add(graph); made.Add(go);
+            }
+            Debug.Log($"CANTINE repos {name} : {clip?.length:F2} s");
+            cam.transform.position = new Vector3(0, 1.4f, -12); cam.transform.LookAt(new Vector3(0, 0.7f, 0));
+            Shot(cam, "repos_" + name + ".png");
+            foreach (var g in graphs) g.Destroy(); foreach (var g in made) Object.DestroyImmediate(g);
+        }
+    }
+
     /// Vue de la salle avec ses pions : -executeMethod Capture.Board (niveau 1, puis 2 et 3).
     public static void Board()
     {

@@ -407,6 +407,11 @@ namespace Cantine.View
         // visées sont exprimées dans le repère du pion, si bien que les axes propres à chaque squelette n'importent pas.
 
         Transform hips, spine, neck, head, armL, foreL, handL, armR, foreR, handR;
+        Transform upLegL, legL, footL, upLegR, legR, footR;
+        // Neutres assis à leur table : poids de la pose assise (0 debout, 1 assis), tabouret, descente du bassin.
+        public bool canSit;
+        float sit, sitDrop, stoolHeight;
+        Transform stool;
         float cheerT, sulkT, staggerT, pointT;
         Vector3 staggerDir, pointAt;
         float eatPhase, lookPhase;
@@ -420,6 +425,18 @@ namespace Cantine.View
             hips = B("Hips"); spine = B("Spine02"); neck = B("neck"); head = B("Head");
             armL = B("LeftArm"); foreL = B("LeftForeArm"); handL = B("LeftHand");
             armR = B("RightArm"); foreR = B("RightForeArm"); handR = B("RightHand");
+            upLegL = B("LeftUpLeg"); legL = B("LeftLeg"); footL = B("LeftFoot");
+            upLegR = B("RightUpLeg"); legR = B("RightLeg"); footR = B("RightFoot");
+            if (hips != null && legL != null && footL != null)
+            {
+                // Assis, le tibia tombe droit : le bassin descend jusqu'à « longueur du tibia + pied » au-dessus du sol.
+                float hipY = hips.position.y - transform.position.y;
+                float shin = Vector3.Distance(legL.position, footL.position);
+                float footY = footL.position.y - transform.position.y;
+                float seated = shin + Mathf.Max(0.04f, footY);
+                sitDrop = Mathf.Max(0, hipY - seated) * 0.8f; // un peu plus haut : cuisses légèrement en pente, comme sur une chaise
+                stoolHeight = Mathf.Max(0.2f, hipY - sitDrop - 0.08f);
+            }
             eatPhase = (unit.id * 1.618f) % 1f * 7f;
             lookPhase = unit.id * 2.3f;
         }
@@ -510,6 +527,7 @@ namespace Cantine.View
                 pointT -= dt;
             }
             bool idle = !walking && cheerT <= 0 && staggerT <= 0 && sulkT <= 0 && pointT <= 0;
+            UpdateSit(dt, fwd, up, idle);
             if (idle && unit.kind == Kind.Neutral && unit.status == Status.Active && !unit.rallied)
             {
                 // Les neutres mangent : une bouchée de temps en temps, et ils mâchent en regardant autour d'eux.
@@ -536,6 +554,39 @@ namespace Cantine.View
                 float yaw = (Mathf.Sin(lookPhase * 0.43f) + 0.5f * Mathf.Sin(lookPhase * 1.07f + 1f)) * 18f;
                 head.rotation = Quaternion.AngleAxis(yaw, up) * head.rotation;
             }
+        }
+
+        /// Les neutres mangent assis sur un tabouret, face à leur table ; ils se lèvent dès qu'ils bougent,
+        /// sont ralliés, partent ou deviennent berserk.
+        void UpdateSit(float dt, Vector3 fwd, Vector3 up, bool idle)
+        {
+            bool want = canSit && sitDrop > 0 && !walking && unit.kind == Kind.Neutral && unit.status == Status.Active && !unit.rallied && unit.IsOnBoard;
+            sit = Mathf.MoveTowards(sit, want ? 1f : 0f, dt * 3f);
+            if (stool == null && canSit && sitDrop > 0)
+            {
+                stool = MeshKit.Place(Props.Stool(), Mats.VertexColor, lift, Vector3.zero, Quaternion.identity, Vector3.one, true, "tabouret").transform;
+            }
+            if (stool != null)
+            {
+                stool.gameObject.SetActive(sit > 0.01f);
+                stool.localScale = new Vector3(1f, stoolHeight * Mathf.SmoothStep(0, 1, sit), 1f);
+                stool.position = new Vector3(hips.position.x, transform.position.y, hips.position.z) - fwd * 0.06f;
+                stool.rotation = Quaternion.LookRotation(fwd, Vector3.up);
+            }
+            float s = Mathf.SmoothStep(0, 1, sit);
+            body.localPosition = new Vector3(0, -sitDrop * s, 0) - body.localRotation * Vector3.forward * (0.12f * s);
+            if (s <= 0.001f) return;
+            Aim(upLegL, legL, fwd + up * 0.05f, s);
+            Aim(upLegR, legR, fwd + up * 0.05f, s);
+            Aim(legL, footL, -up + fwd * 0.15f, s);
+            Aim(legR, footR, -up + fwd * 0.15f, s);
+            // Avant-bras posés sur la table, de part et d'autre du plateau (sauf pendant un geste).
+            if (!idle) return;
+            var right = body.right;
+            Aim(armL, foreL, -up * 0.75f + fwd * 0.35f - right * 0.12f, s);
+            Aim(armR, foreR, -up * 0.75f + fwd * 0.35f + right * 0.12f, s);
+            Aim(foreL, handL, fwd + right * 0.25f, s);
+            Aim(foreR, handR, fwd - right * 0.25f, s);
         }
 
         // --- Taches ------------------------------------------------------------------------

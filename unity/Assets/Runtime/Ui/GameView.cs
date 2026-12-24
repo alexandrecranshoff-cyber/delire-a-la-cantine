@@ -1552,8 +1552,10 @@ namespace Cantine.Ui
             var p = PawnView.Create(pawnRoot, u);
             // Au départ, chacun regarde sa table (ou la salle).
             var look = new Vector2(0, -1);
-            foreach (var n in Board.Neighbors8(u.pos))
-                if (state.board.IsTable(n)) { look = new Vector2(n.x - u.pos.x, n.y - u.pos.y); break; }
+            bool atTable = false;
+            foreach (var n in Board.Neighbors8(u.pos).OrderBy(n => Mathf.Abs(n.x - u.pos.x) + Mathf.Abs(n.y - u.pos.y)))
+                if (state.board.IsTable(n)) { look = new Vector2(n.x - u.pos.x, n.y - u.pos.y); atTable = true; break; }
+            p.canSit = u.kind == Kind.Neutral && atTable;
             if (u.kind == Kind.Teacher) look = new Vector2(state.board.width / 2f - u.pos.x, state.board.height / 2f - u.pos.y);
             p.SetFacing(look, true);
             p.FaceCamera(rig.angle);

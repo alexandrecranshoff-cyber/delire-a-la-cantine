@@ -99,15 +99,18 @@ public static class Characters
         src.SampleAnimation(go, 0f); var first = rig.hips.localPosition;
         src.SampleAnimation(go, src.length); var last = rig.hips.localPosition;
         int frames = Mathf.CeilToInt(src.length * Fps);
+        var rawDev = new List<float>();
         for (int f = 0; f <= frames; f++)
         {
             float time = Mathf.Min(f / Fps, src.length);
             src.SampleAnimation(go, time);
             var deltas = new Dictionary<string, Quaternion>();
+            float dev = 0f; int devN = 0;
             foreach (var b in rig.bones)
             {
                 if (!rig.bindRot.TryGetValue(b.name, out var bind)) continue;
                 var d = (InRoot(rig, b) * Quaternion.Inverse(bind)).normalized;
+                dev += Quaternion.Angle(Quaternion.identity, d); devN++;
                 if (drops.TryGetValue(b.name, out var drop)) d = drop * d;
                 deltas[b.name] = d;
             }
@@ -118,10 +121,51 @@ public static class Characters
                 var drift = Vector3.Lerp(first, last, time / src.length) - first;
                 pos -= new Vector3(drift.x, 0f, drift.z);
             }
+            rawDev.Add(devN > 0 ? dev / devN : 0f);
             g.times.Add(time); g.deltas.Add(deltas); g.hips.Add((pos - rig.hipsBind) / rig.hipsBind.y);
         }
         Object.DestroyImmediate(go);
+        DropStrayFrames(g, rawDev);
         return g;
+    }
+
+    /// Certaines sources gardent des images en pose de liaison (bras en croix, tout le corps raide) : elles
+    /// apparaissent comme un sursaut à chaque boucle. On les reconnaît à leur écart moyen, avant correction
+    /// des bras, presque nul par rapport à la pose de liaison, alors que le reste du geste s'en éloigne.
+    static void DropStrayFrames(Gesture g, List<float> rawDev)
+    {
+        if (g.times.Count < 5) return;
+        var median = rawDev.OrderBy(a => a).ElementAt(rawDev.Count / 2);
+        Debug.Log($"CANTINE geste {g.state} : écart min {rawDev.Min():F1}°, médian {median:F1}°, max {rawDev.Max():F1}°");
+        if (median < 4f) return;
+        int removed = 0;
+        for (int k = g.times.Count - 1; k >= 0; k--)
+        {
+            bool bind = rawDev[k] < median * 0.25f;
+            bool spike = g.state == "Idle" && rawDev[k] > median + 15f; // le repos ne doit pas sursauter
+            if (!(bind || spike) || g.times.Count <= 4) continue;
+            g.times.RemoveAt(k); g.deltas.RemoveAt(k); g.hips.RemoveAt(k); removed++;
+        }
+        if (removed > 0) Debug.Log($"CANTINE geste {g.state} : {removed} image(s) hors de la pose de repos écartée(s) (écart médian {median:F1}°)");
+        if (g.state == "Idle")
+        {
+            // Le repos d'origine se retourne et écarte les bras : à la cantine, il doit rester un balancement
+            // tranquille. On garde 30 % de l'écart à la première image, et le bassin ne tourne plus.
+            var refDeltas = g.deltas[0]; var refHips = g.hips[0];
+            for (int k = 0; k < g.times.Count; k++)
+            {
+                foreach (var key in g.deltas[k].Keys.ToList())
+                    if (refDeltas.TryGetValue(key, out var r))
+                        g.deltas[k][key] = key == "Hips" ? r : Quaternion.Slerp(r, g.deltas[k][key], 0.3f);
+                g.hips[k] = Vector3.Lerp(refHips, g.hips[k], 0.3f);
+            }
+        }
+        if (g.times.Count > 1 && g.times[0] > 0f)
+        {
+            float t0 = g.times[0];
+            for (int k = 0; k < g.times.Count; k++) g.times[k] -= t0;
+        }
+        g.length = g.times[g.times.Count - 1];
     }
 
     static string PathOf(Transform root, Transform t) => AnimationUtility.CalculateTransformPath(t, root);
