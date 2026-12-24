@@ -166,6 +166,7 @@ namespace Cantine.Ui
             Sound.Music("musique_partie");
             Sound.Ambience(true);
             RefreshAll();
+            Debug.Log("CANTINE élèves : " + string.Join(", ", state.units.Where(u => u.kind == Kind.Student).Select(u => $"{u.name}/{u.team}@{u.pos.x},{u.pos.y}")));
             Debug.Log("CANTINE pions : " + string.Join(", ", state.units.GroupBy(u => u.kind).Select(g => $"{g.Key} {g.Count()} (sur le plateau {g.Count(u => u.IsOnBoard)}, visibles {g.Count(u => pawns[u.id].shown)})")));
             StartCoroutine(Intro());
         }
@@ -232,6 +233,7 @@ namespace Cantine.Ui
                 else if (a.StartsWith("survol="))
                 {
                     var xy = a.Substring(7).Split(',');
+                    forcedHover = true; // contrôle sur capture : la vraie souris ne remplace pas ce survol
                     Hover(new Cell(int.Parse(xy[0]), int.Parse(xy[1])));
                 }
             }
@@ -342,7 +344,17 @@ namespace Cantine.Ui
             overlayMesh.RecalculateBounds();
         }
 
-        void ClearCells() => ShowCells(new List<(Cell, Color)>());
+        void ClearCells() { ShowCells(new List<(Cell, Color)>()); aimFrom = null; }
+
+        // Arc de visée affiché tant que la souris reste sur une cible.
+        PawnView aimFrom, aimTo; bool aimOk, forcedHover;
+        void LateUpdate()
+        {
+            if (fx == null) return;
+            if (aimFrom != null && aimTo != null && aimFrom.unit.IsOnBoard && aimTo.unit.IsOnBoard)
+                fx.AimArc(aimFrom.transform.position + Vector3.up * (aimFrom.Height * 0.8f), aimTo.BodyPosition, aimOk);
+            else fx.HideAimArc();
+        }
 
         // --- Vitesse -------------------------------------------------------------------
 
@@ -381,7 +393,7 @@ namespace Cantine.Ui
                 var c = MouseCell(mouse);
                 if (c.HasValue) StartCoroutine(Click(c.Value));
             }
-            else if (CanAct && !overUi && (mouse != lastMouse || lastHoverCell == null))
+            else if (CanAct && !overUi && !forcedHover && (mouse != lastMouse || lastHoverCell == null))
             {
                 var c = MouseCell(mouse);
                 if (c.HasValue && c != lastHoverCell) { lastHoverCell = c; Hover(c.Value); }
@@ -555,6 +567,7 @@ namespace Cantine.Ui
 
         void HoverCell(Cell c)
         {
+            aimFrom = null;
             var target = VisibleUnitAt(c);
             if (target != null && target.kind != Kind.Cart) SetHovered(pawns[target.id], HoverText(target));
             else SetHovered(null);
@@ -578,6 +591,7 @@ namespace Cantine.Ui
                 var color = reason == "" ? new Color(1, 0.3f, 0.2f, 0.85f) : Grey;
                 wantCursor = reason == "" ? (watering ? Cursors.Kind.Water : Cursors.Kind.Aim) : Cursors.Kind.Blocked;
                 ShowCells(traj.Select(p => (p, color)).ToList());
+                aimFrom = pawns[selected.id]; aimTo = pawns[target.id]; aimOk = reason == "";
                 int dist = Board.Distance(selected.pos, target.pos);
                 if (reason == "")
                 {
@@ -1258,6 +1272,7 @@ namespace Cantine.Ui
 
         IEnumerator PlayShot(Ev e)
         {
+            aimFrom = null;
             var r = e.report;
             var shooter = state.GetUnit(e.id.Value);
             var pawn = pawns[shooter.id];

@@ -260,6 +260,37 @@ namespace Cantine.View
             return starTex = t;
         }
 
+        // Arc de visée en pointillés, du lanceur à la cible, comme sur la maquette de l'écran de jeu.
+        readonly List<GameObject> aimDots = new List<GameObject>();
+        const int AimDotCount = 16;
+
+        /// Montre l'arc (from : main du lanceur, to : corps de la cible) ; ok = tir possible (blanc) ou non (gris).
+        public void AimArc(Vector3 from, Vector3 to, bool ok)
+        {
+            while (aimDots.Count < AimDotCount)
+            {
+                var d = BlobSprite(Blob(), 0.11f, Color.white, 3110);
+                d.name = "visée"; d.GetComponent<Billboard>().roll = 0; aimDots.Add(d);
+            }
+            float dist = Vector3.Distance(new Vector3(from.x, 0, from.z), new Vector3(to.x, 0, to.z));
+            float height = Mathf.Clamp(dist * 0.22f, 0.4f, 2.2f);
+            var col = ok ? new Color(1f, 1f, 1f, 0.95f) : new Color(0.55f, 0.55f, 0.6f, 0.7f);
+            for (int i = 0; i < AimDotCount; i++)
+            {
+                // Les points défilent doucement vers la cible.
+                float t = (i + Mathf.Repeat(Time.unscaledTime * 1.5f, 1f)) / AimDotCount;
+                var p = Vector3.Lerp(from, to, t) + Vector3.up * (4f * height * t * (1f - t));
+                var d = aimDots[i];
+                d.SetActive(true);
+                d.transform.position = p;
+                float sz = Mathf.Lerp(0.1f, 0.17f, t);
+                d.transform.GetChild(0).localScale = new Vector3(sz, sz, 1);
+                d.transform.GetChild(0).GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor", col);
+            }
+        }
+
+        public void HideAimArc() { foreach (var d in aimDots) if (d != null) d.SetActive(false); }
+
         GameObject BlobSprite(Texture2D tex, float size, Color col, int queue = 3105)
         {
             var holder = new GameObject("goutte");
