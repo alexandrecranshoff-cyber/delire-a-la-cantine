@@ -564,9 +564,9 @@ namespace Cantine.View
             sit = Mathf.MoveTowards(sit, want ? 1f : 0f, dt * 3f);
             if (stool == null && canSit && sitDrop > 0 && transform.parent != null)
             {
-                // La chaise reste à sa place quand l'élève se lève : elle appartient à la salle, pas au pion.
-                stool = MeshKit.Place(Props.Stool(), Mats.VertexColor, transform.parent, transform.position - fwd * 0.16f,
-                    Quaternion.LookRotation(fwd, Vector3.up), new Vector3(1f, stoolHeight, 1f), true, "chaise").transform;
+                // Le banc reste à sa place quand l'élève se lève : il appartient à la salle, pas au pion.
+                stool = MeshKit.Place(Props.Stool(), Mats.VertexColor, transform.parent, transform.position - fwd * 0.12f,
+                    Quaternion.LookRotation(fwd, Vector3.up), new Vector3(1f, stoolHeight, 1f), true, "banc").transform;
             }
             float s = Mathf.SmoothStep(0, 1, sit);
             body.localPosition = new Vector3(0, -sitDrop * s, 0) - body.localRotation * Vector3.forward * (0.12f * s);
@@ -578,10 +578,10 @@ namespace Cantine.View
             // Avant-bras posés sur la table, de part et d'autre du plateau (sauf pendant un geste).
             if (!idle) return;
             var right = body.right;
-            Aim(armL, foreL, -up * 0.75f + fwd * 0.35f - right * 0.12f, s);
-            Aim(armR, foreR, -up * 0.75f + fwd * 0.35f + right * 0.12f, s);
-            Aim(foreL, handL, fwd + right * 0.25f, s);
-            Aim(foreR, handR, fwd - right * 0.25f, s);
+            Aim(armL, foreL, -up * 0.85f + fwd * 0.3f - right * 0.1f, s);
+            Aim(armR, foreR, -up * 0.85f + fwd * 0.3f + right * 0.1f, s);
+            Aim(foreL, handL, fwd + right * 0.3f + up * 0.05f, s);
+            Aim(foreR, handR, fwd - right * 0.3f + up * 0.05f, s);
         }
 
         // --- Taches ------------------------------------------------------------------------

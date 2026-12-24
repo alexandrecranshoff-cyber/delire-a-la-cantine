@@ -232,16 +232,17 @@ namespace Cantine.View
             }
         });
 
-        /// Chaise d'école en plastique rouge sur pieds de métal, assise à 1 m (on l'écrase à la hauteur voulue ;
-        /// le dossier, au-delà de 1 m, s'écrase avec). Regarde vers +z, dossier côté -z. Origine au sol.
-        public static Mesh Stool() => Cached("chaise", b =>
+        /// Bout de banc de cantine, rose comme le chant des tables, sur pieds de métal : assise à 1 m (on
+        /// l'écrase à la hauteur voulue), long de 0,96 m le long de la table (axe x). Origine au sol.
+        public static Mesh Stool() => Cached("banc", b =>
         {
-            var leg = Bd.Hex("5b5f66"); var red = Bd.Hex("e0553c");
-            foreach (var (x, z) in new[] { (-1f, -1f), (1f, -1f), (-1f, 1f), (1f, 1f) })
-                b.Box(V(x * 0.15f, 0.46f, z * 0.15f), V(0.04f, 0.92f, 0.04f), leg, 0.006f);
-            b.Box(V(0, 0.96f, 0), V(0.4f, 0.08f, 0.38f), red, 0.014f);
-            foreach (var x in new[] { -1f, 1f }) b.Box(V(x * 0.15f, 1.4f, -0.17f), V(0.04f, 0.8f, 0.04f), leg, 0.006f);
-            b.Box(V(0, 1.65f, -0.18f), V(0.42f, 0.6f, 0.06f), red, 0.014f);
+            var leg = Bd.Hex("8f9aa3"); var pink = Bd.Hex("d9718d");
+            foreach (var x in new[] { -0.38f, 0.38f })
+            {
+                b.Box(V(x, 0.46f, 0), V(0.05f, 0.92f, 0.05f), leg, 0.006f);
+                b.Box(V(x, 0.06f, 0), V(0.06f, 0.06f, 0.3f), leg, 0.006f);
+            }
+            b.Box(V(0, 0.96f, 0), V(0.96f, 0.08f, 0.34f), pink, 0.014f);
         });
 
         public static Mesh TrayStack() => Cached("tray_stack", b =>
