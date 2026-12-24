@@ -87,7 +87,8 @@ namespace Cantine.Ui
             Ui.Border(teamDot, 4, Bd.Ink, 17);
             row.Add(Spacer(12));
             teamLabel = row.Put(Ui.Label("", 40, Bd.Ink, true));
-            scoreLabel = row.Put(Ui.Label("", 24));
+            scoreLabel = row.Put(Ui.Label("", 22));
+            scoreLabel.style.marginLeft = 22; scoreLabel.style.marginRight = 12;
             scoreLabel.style.flexGrow = 1; scoreLabel.style.flexShrink = 1;
             scoreLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
             scoreLabel.style.overflow = Overflow.Hidden; scoreLabel.style.whiteSpace = WhiteSpace.NoWrap;
@@ -215,7 +216,7 @@ namespace Cantine.Ui
             var right = Ui.Column();
             right.style.width = 430; right.style.flexShrink = 0;
             bottom.Add(right);
-            var logPanel = Ui.Paper(8);
+            var logPanel = Ui.Paper(5);
             logPanel.style.flexGrow = 1; logPanel.style.flexBasis = 0; logPanel.style.minHeight = 0;
             logPanel.style.overflow = Overflow.Hidden; // le journal défile dans son cadre sans le déborder
             logPanel.pickingMode = PickingMode.Position;
@@ -226,7 +227,7 @@ namespace Cantine.Ui
             log.style.flexGrow = 1; log.style.minHeight = 0;
             logPanel.Add(log);
             var buttons = Ui.Row();
-            buttons.style.marginTop = 8;
+            buttons.style.marginTop = 6;
             right.Add(buttons);
             waterButton = Ui.Sticker("ARROSER", Bd.Hex("2f7fe6"), 20, () => { SetWatering(!watering); wateringToggled?.Invoke(watering); });
             Tip(waterButton, "Au contact d'un robinet : portée 5, dégâts 1D (R)");
@@ -249,7 +250,7 @@ namespace Cantine.Ui
             }
             endButton = Ui.Sticker("FIN DE TOUR !", Bd.Red, 40, () => endTurnPressed?.Invoke());
             Tip(endButton, "Entrée");
-            endButton.style.height = 76; endButton.style.marginTop = 8;
+            endButton.style.height = 62; endButton.style.marginTop = 6; // plus bas : le journal garde cinq lignes
             endButton.style.rotate = new Rotate(-0.02f * Mathf.Rad2Deg);
             right.Add(endButton);
         }
@@ -366,9 +367,9 @@ namespace Cantine.Ui
             for (int t = 0; t < state.teamCount; t++)
             {
                 string name = Bd.TeamNames[t];
-                parts.Add($"{char.ToUpperInvariant(name[0]) + name.Substring(1)} : {state.StudentsLeft(t).Count} él., moral {state.TeamMoral(t)}, chahut {(state.chahut.TryGetValue(t, out var ch) ? ch : 0)}");
+                parts.Add($"{char.ToUpperInvariant(name[0]) + name.Substring(1)} {state.StudentsLeft(t).Count} él. · moral {state.TeamMoral(t)} · chahut {(state.chahut.TryGetValue(t, out var ch) ? ch : 0)}");
             }
-            scoreLabel.text = Ui.Fr(string.Join("   •   ", parts));
+            scoreLabel.text = Ui.Fr(string.Join("   |   ", parts));
             ammoLabel.text = Ui.Fr(ammoLabel.text);
             endButton.SetEnabled(humanTurn);
         }
@@ -547,7 +548,7 @@ namespace Cantine.Ui
         /// Ligne du journal ; [b]…[/b] met en gras, comme dans la version Godot.
         public void LogLine(string text)
         {
-            var l = Ui.Label(text.Replace("[b]", "<b>").Replace("[/b]", "</b>"), 18);
+            var l = Ui.Label(text.Replace("[b]", "<b>").Replace("[/b]", "</b>"), 16);
             l.enableRichText = true;
             l.style.flexShrink = 0; // sinon les lignes repliées se chevauchent
             log.Add(l);

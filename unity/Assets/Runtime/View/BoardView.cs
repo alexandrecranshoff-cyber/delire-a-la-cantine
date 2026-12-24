@@ -545,12 +545,27 @@ namespace Cantine.View
             var vc = Mats.VertexColor;
             bool Blocked(Cell c) => !board.InBounds(c) || board.TerrainAt(c) == Terrain.Wall;
             int corner = 0;
+            bool xmas = level.Decor("fete", "") == "noel";
+            if (xmas) BuildGarlands();
             foreach (var c in board.CellsOf(Terrain.Floor))
             {
                 if (NearKitchen(c)) continue;
                 int dx = Blocked(new Cell(c.x - 1, c.y)) ? -1 : Blocked(new Cell(c.x + 1, c.y)) ? 1 : 0;
                 int dy = Blocked(new Cell(c.x, c.y - 1)) ? -1 : Blocked(new Cell(c.x, c.y + 1)) ? 1 : 0;
                 if (dx == 0 || dy == 0) continue;
+                if (xmas && corner < 2)
+                {
+                    // Repas de Noël : un sapin et ses cadeaux dans les deux premiers coins de la salle.
+                    var at = Grid.World(c.x + dx * 0.1f, c.y + dy * 0.1f);
+                    MeshKit.Place(Props.XmasTree(), vc, transform, at, Quaternion.Euler(0, R(0, 360), 0), Vector3.one * 1.35f, true, "sapin");
+                    for (int i = 0; i < 3; i++)
+                    {
+                        float a = R(0, Mathf.PI * 2f);
+                        MeshKit.Place(Props.Present(i), vc, transform, at + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * R(0.5f, 0.7f), Quaternion.Euler(0, R(0, 90), 0), Vector3.one, true, "cadeau");
+                    }
+                    corner++;
+                    continue;
+                }
                 var mesh = corner % 2 == 0 ? Props.Plant() : Props.Bin();
                 MeshKit.Place(mesh, vc, transform, Grid.World(c.x + dx * 0.22f, c.y + dy * 0.22f), Quaternion.Euler(0, R(0, 360), 0), Vector3.one, true, corner % 2 == 0 ? "plante" : "poubelle");
                 corner++;
@@ -561,6 +576,20 @@ namespace Cantine.View
                 var off = new Vector3(R(-0.35f, 0.35f), 0, R(-0.35f, 0.35f));
                 batch.Add(Props.Debris(rng.Next(4)), vc, transform, MeshKit.TRS(Grid.World(c) + off, Quaternion.Euler(0, R(0, 360), 0), Vector3.one), false);
             }
+        }
+
+        /// Guirlandes en festons en haut des grands murs de la salle (pas dans la cuisine).
+        void BuildGarlands()
+        {
+            int w = board.width, h = board.height, split = h;
+            for (int y = 0; y < h; y++) if (board.IsKitchen(new Cell(1, y))) { split = y; break; }
+            var vc = Mats.VertexColor;
+            const float piece = 4.8f;
+            for (float x = 0.5f + piece / 2f; x + piece / 2f <= w - 0.5f; x += piece)
+                MeshKit.Place(Props.Garland(piece), vc, sides["N"].tall, WallPoint("N", x, 2.5f, 0.08f), WallRot("N"), Vector3.one, false, "guirlande");
+            foreach (var side in new[] { "W", "E" })
+                for (float z = 0.5f + piece / 2f; z + piece / 2f <= split - 1.5f; z += piece)
+                    MeshKit.Place(Props.Garland(piece), vc, sides[side].tall, WallPoint(side, z, 2.5f, 0.08f), WallRot(side), Vector3.one, false, "guirlande");
         }
 
         /// Points d'où monte la vapeur (bacs du plat du jour) : la vue y lance un effet.

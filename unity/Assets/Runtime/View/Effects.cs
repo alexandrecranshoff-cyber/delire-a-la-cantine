@@ -212,6 +212,38 @@ namespace Cantine.View
         // --- Éclaboussures et étoiles ---------------------------------------------------------
 
         static Texture2D blobTex, starTex;
+        static Texture2D[] splatTex;
+
+        /// Pâté de BD irrégulier (bord ondulé, petite goutte détachée), cerné d'encre, comme sur la planche
+        /// d'effets : trois variantes pour que deux gouttes voisines ne se ressemblent pas.
+        static Texture2D Splat(int variant)
+        {
+            splatTex ??= new Texture2D[3];
+            if (splatTex[variant] != null) return splatTex[variant];
+            const int n = 64;
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, name = "pate" + variant };
+            float ph = variant * 1.7f; int lobes = 5 + variant;
+            var sat = new Vector2(Mathf.Cos(ph * 2.3f), Mathf.Sin(ph * 2.3f)) * 0.72f;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float ang = Mathf.Atan2(dy, dx);
+                    float edge = 0.62f + 0.1f * Mathf.Sin(ang * lobes + ph) + 0.05f * Mathf.Sin(ang * (lobes + 3) - ph * 2f);
+                    float r = Mathf.Sqrt(dx * dx + dy * dy) / edge;
+                    float rs = Vector2.Distance(new Vector2(dx, dy), sat) / 0.16f;
+                    float d = Mathf.Min(r, rs);
+                    float a = Mathf.Clamp01((1f - d) * n * 0.3f);
+                    float ink = Mathf.Clamp01((d - 0.8f) * n * 0.3f) * 0.85f;
+                    float shine = r < 1f ? Mathf.Clamp01(1f - Vector2.Distance(new Vector2(dx, dy), new Vector2(-0.18f, 0.2f)) / 0.14f) : 0f;
+                    var c = Color.Lerp(Color.white, new Color(0.12f, 0.1f, 0.14f), ink);
+                    c = Color.Lerp(c, new Color(2f, 2f, 2f), shine * 0.7f * (1f - ink));
+                    c.a = a;
+                    t.SetPixel(x, y, c);
+                }
+            t.Apply(true);
+            return splatTex[variant] = t;
+        }
         readonly List<GameObject> drops = new List<GameObject>();
         const int MaxDrops = 160;
 
@@ -315,11 +347,13 @@ namespace Cantine.View
 
         IEnumerator DropRun(Vector3 at, Color col, Vector3 away, float floorY)
         {
-            float size = Random.Range(0.06f, 0.15f);
+            float size = Random.Range(0.08f, 0.17f);
             var shade = Color.Lerp(col, col * 0.8f, Random.value); shade.a = 1f;
-            var d = BlobSprite(Blob(), size, shade);
+            var tex = Splat(Random.Range(0, 3));
+            var d = BlobSprite(tex, size, shade);
+            // Gerbe serrée autour de la cible : les gouttes ne partent plus à deux cases de là.
             var side = new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f));
-            var v = away * Random.Range(0.7f, 2.0f) + side * 0.9f + Vector3.up * Random.Range(1.6f, 3.4f);
+            var v = away * Random.Range(0.35f, 1.1f) + side * 0.45f + Vector3.up * Random.Range(1.2f, 2.5f);
             var p = at;
             float life = 0f;
             while (life < 2f)
@@ -336,7 +370,7 @@ namespace Cantine.View
             Destroy(d);
             if (p.y > floorY + 0.3f) yield break;
             // Petite tache aplatie là où la goutte retombe.
-            var flat = MeshKit.Place(MeshKit.QuadXY, new Material(Mats.Sprite(Blob())), transform, new Vector3(p.x, floorY + 0.006f + drops.Count * 0.00002f, p.z),
+            var flat = MeshKit.Place(MeshKit.QuadXY, new Material(Mats.Sprite(tex)), transform, new Vector3(p.x, floorY + 0.006f + drops.Count * 0.00002f, p.z),
                 Quaternion.Euler(90, Random.value * 360f, 0), new Vector3(size * 1.5f, size * Random.Range(1.1f, 1.6f), 1), false, "goutte au sol");
             var fm = flat.GetComponent<Renderer>().sharedMaterial;
             var fc = shade; fc.a = 0.92f;

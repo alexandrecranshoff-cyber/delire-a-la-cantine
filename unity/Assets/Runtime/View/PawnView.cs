@@ -189,7 +189,8 @@ namespace Cantine.View
             var teamCol = Bd.TeamColor(isTeam ? unit.team : -1);
             if (unit.kind == Kind.Teacher) teamCol = Bd.TeacherColor;
             else if (unit.kind == Kind.Cook) teamCol = Color.white;
-            ink = isTeam ? teamCol.Darken(0.15f) : Bd.Ink;
+            // Contour d'encre à peine teinté : une teinte vive envahissait les mèches de cheveux et le visage.
+            ink = isTeam ? Color.Lerp(Bd.Ink, teamCol, 0.3f) : Bd.Ink;
             if (gaugeBackMat != null) gaugeBackMat.color = isTeam ? teamCol.Darken(0.25f) : Bd.Ink;
             if (discMat != null)
             {
@@ -237,7 +238,7 @@ namespace Cantine.View
             if (mat == null) return;
             bool team = ink != Bd.Ink;
             mat.SetColor("_OutlineColor", selected ? Bd.Yellow : ink);
-            mat.SetFloat("_OutlineWidth", outlineW * (selected ? 1.7f : team ? 1.4f : 1f));
+            mat.SetFloat("_OutlineWidth", outlineW * (selected ? 1.7f : team ? 1.1f : 1f));
         }
 
         public void SetSelected(bool on)

@@ -215,6 +215,61 @@ namespace Cantine.View
             b.Mound(V(0, 0.95f, 0), 0.16f, 0.24f, leaf.Darken(0.1f), 0.008f, 8);
         });
 
+        /// Sapin de Noël du repas de décembre : trois étages de cônes, boules et étoile, dans un seau rouge.
+        public static Mesh XmasTree() => Cached("sapin", b =>
+        {
+            b.Cyl(Vector3.zero, 0.26f, 0.3f, 0.36f, Bd.Hex("c8322e"), 0.014f, 12);
+            b.Cyl(V(0, 0.36f, 0), 0.07f, 0.07f, 0.2f, Bd.Hex("6b4426"), 0.006f, 8);
+            var green = Bd.Hex("2f8a3e");
+            float[] baseY = { 0.5f, 1.05f, 1.55f }; float[] rad = { 0.62f, 0.48f, 0.33f }; float[] hgt = { 0.8f, 0.7f, 0.62f };
+            for (int i = 0; i < 3; i++) b.Cyl(V(0, baseY[i], 0), rad[i], 0.02f, hgt[i], i % 2 == 0 ? green : green.Lighten(0.08f), 0.014f, 12);
+            var balls = new[] { Bd.Hex("e8433a"), Bd.Hex("ffcf33"), Bd.Hex("3a7fe6"), Bd.Hex("f2f2f2") };
+            for (int i = 0; i < 14; i++)
+            {
+                int tier = i % 3; float t = 0.25f + 0.2f * ((i / 3) % 3);
+                float y = baseY[tier] + hgt[tier] * t, r = rad[tier] * (1f - t) + 0.03f;
+                float a = i * 2.39996f;
+                b.Box(V(Mathf.Cos(a) * r, y, Mathf.Sin(a) * r), V(0.09f, 0.09f, 0.09f), balls[i % balls.Length], 0.005f);
+            }
+            b.Box(V(0, 2.22f, 0), V(0.2f, 0.2f, 0.06f), Bd.Yellow, 0.008f);
+            b.Box(V(0, 2.22f, 0), V(0.06f, 0.2f, 0.2f), Bd.Yellow, 0.008f);
+        });
+
+        /// Paquet cadeau au pied du sapin (variant 0..2 : couleur du papier).
+        public static Mesh Present(int variant) => Cached("cadeau" + variant, b =>
+        {
+            var paper = new[] { Bd.Hex("e8433a"), Bd.Hex("3a7fe6"), Bd.Hex("4fb04a") }[variant % 3];
+            var ribbon = variant % 3 == 0 ? Bd.Hex("ffcf33") : Bd.Hex("f5f0e6");
+            float w = 0.3f + 0.06f * variant, h = 0.22f + 0.05f * (variant % 2);
+            b.Box(V(0, h / 2f, 0), V(w, h, w * 0.85f), paper, 0.01f);
+            b.Box(V(0, h / 2f, 0), V(0.05f, h + 0.01f, w * 0.85f + 0.01f), ribbon);
+            b.Box(V(0, h / 2f, 0), V(w + 0.01f, h + 0.01f, 0.05f), ribbon);
+            b.Box(V(0, h + 0.04f, 0), V(0.14f, 0.07f, 0.05f), ribbon, 0.004f);
+        });
+
+        /// Guirlande de Noël accrochée au mur, en festons : longueur le long de x, origine au milieu, en haut.
+        public static Mesh Garland(float length) => Cached("guirlande" + length.ToString("0.0"), b =>
+        {
+            var tinsel = new[] { Bd.Hex("2f8a3e"), Bd.Hex("e8433a"), Bd.Hex("ffcf33") };
+            int swags = Mathf.Max(1, Mathf.RoundToInt(length / 1.6f));
+            float swag = length / swags;
+            int n = Mathf.RoundToInt(length / 0.07f);
+            for (int i = 0; i <= n; i++)
+            {
+                float x = -length / 2f + length * i / n;
+                float u = Mathf.Repeat((x + length / 2f) / swag, 1f);
+                float y = -0.32f * 4f * u * (1f - u);
+                int k = Mathf.FloorToInt((x + length / 2f) / swag);
+                b.Box(V(x, y, 0), V(0.1f, 0.1f, 0.06f), tinsel[k % tinsel.Length]);
+            }
+            for (int k = 0; k <= swags; k++)
+            {
+                float x = -length / 2f + k * swag;
+                b.Box(V(x, -0.08f, 0.02f), V(0.13f, 0.13f, 0.08f), Bd.Hex("e8433a"), 0.006f);
+                b.Box(V(x, -0.2f, 0.02f), V(0.05f, 0.16f, 0.05f), Bd.Hex("ffcf33"));
+            }
+        });
+
         /// Restes tombés par terre : quignon de pain, gobelet renversé, fourchette, serviette en papier.
         public static Mesh Debris(int variant) => Cached("debris" + variant, b =>
         {

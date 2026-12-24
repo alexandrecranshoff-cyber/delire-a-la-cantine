@@ -1583,7 +1583,8 @@
   "mur_salle": "mur_salle_crade.png",
   "table": "table_crade.png",
   "sol_cuisine": "sol_cuisine_chaotique.png",
-  "mur_cuisine": "mur_cuisine_chaotique.png"
+  "mur_cuisine": "mur_cuisine_chaotique.png",
+  "fete": "noel"
  },
  "cuisine_en_desordre": true
 }
