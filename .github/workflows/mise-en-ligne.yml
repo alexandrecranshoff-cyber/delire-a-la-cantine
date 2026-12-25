@@ -71,7 +71,12 @@ jobs:
           MODERATION: ${{ vars.LIVRE_DOR_MODERATION || 'oui' }}
         run: |
           mkdir -p site/telecharger
-          (cd pc && chmod +x delire_a_la_cantine.x86_64 && zip -q -9 ../site/telecharger/delire_a_la_cantine_pc_windows.zip delire_a_la_cantine.exe && zip -q -9 ../site/telecharger/delire_a_la_cantine_pc_linux.zip delire_a_la_cantine.x86_64)
+          if [ -f pc/delire_a_la_cantine_pc_windows.zip ]; then
+            # Version Unity : le zip Windows est déjà prêt (pas de version Linux)
+            cp pc/delire_a_la_cantine_pc_windows.zip site/telecharger/
+          else
+            (cd pc && chmod +x delire_a_la_cantine.x86_64 && zip -q -9 ../site/telecharger/delire_a_la_cantine_pc_windows.zip delire_a_la_cantine.exe && zip -q -9 ../site/telecharger/delire_a_la_cantine_pc_linux.zip delire_a_la_cantine.x86_64)
+          fi
           cp deploiement/htaccess-racine site/.htaccess
           rm -f site/.gdignore
           # Courrier des lecteurs : réglages écrits depuis le secret LIVRE_DOR_MOT_DE_PASSE

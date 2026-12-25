@@ -1,7 +1,11 @@
 name: Versions du jeu
 
-# Exporte la version web et la version PC (Windows, Linux) à chaque fusion sur main.
+# Prépare la version web et la version PC à chaque fusion sur main.
 # La version web est ensuite envoyée sur iomino.fr par le workflow « Mise en ligne sur iomino.fr ».
+# Le fichier deploiement/moteur choisit le moteur mis en ligne :
+#   « unity » : prend les fichiers construits sur le PC dans la branche versions-unity (web/ et pc/), Windows seulement ;
+#   « godot » : exporte la version Godot ici (web, Windows, Linux), comme avant.
+# Pour remettre la version Godot en ligne : écrire « godot » dans deploiement/moteur et fusionner sur main.
 on:
   push:
     branches: [main]
@@ -23,7 +27,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: true
+      - name: Lire le moteur choisi
+        id: moteur
+        run: echo "nom=$(tr -d '[:space:]' < deploiement/moteur 2>/dev/null || echo godot)" >> "$GITHUB_OUTPUT"
+      - name: Prendre les versions Unity construites
+        if: steps.moteur.outputs.nom == 'unity'
+        run: |
+          git fetch --depth 1 origin versions-unity
+          mkdir -p build && git archive FETCH_HEAD web pc | tar -x -C build
+          ls -la build/web build/web/Build build/pc
       - name: Installer Godot et les modèles d'export
+        if: steps.moteur.outputs.nom != 'unity'
         run: |
           curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
@@ -31,14 +45,17 @@ jobs:
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           unzip -q -j templates.tpz "templates/web_nothreads_*" "templates/windows_release_x86_64*" "templates/linux_release.x86_64" "templates/version.txt" -d "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
       - name: Importer et tester
+        if: steps.moteur.outputs.nom != 'unity'
         run: |
           ./godot --headless --path . --import
           ./godot --headless --path . -s tests/run_tests.gd
       - name: Exporter pour le web
+        if: steps.moteur.outputs.nom != 'unity'
         run: |
           mkdir -p build/web build/pc && touch build/.gdignore
           ./godot --headless --path . --export-release "Web" build/web/index.html
       - name: Exporter pour PC
+        if: steps.moteur.outputs.nom != 'unity'
         run: |
           ./godot --headless --path . --export-release "Windows" build/pc/delire_a_la_cantine.exe
           ./godot --headless --path . --export-release "Linux" build/pc/delire_a_la_cantine.x86_64

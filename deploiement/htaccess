@@ -4,6 +4,9 @@
 AddType application/wasm .wasm
 AddType application/octet-stream .pck
 AddType text/javascript .js
+# Version Unity : fichiers déjà compressés (Brotli, décompressés par le chargeur du jeu), à ne pas recompresser
+AddType application/octet-stream .unityweb
+SetEnvIfNoCase Request_URI \.unityweb$ no-gzip
 
 # Compression à la volée : le .wasm passe d'environ 37 Mo à environ 9 Mo transférés
 <IfModule mod_deflate.c>
